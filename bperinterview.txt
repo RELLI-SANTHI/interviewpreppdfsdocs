@@ -1,0 +1,93 @@
+class MyException extends Exception{
+      MyException(String msg){
+	super(msg);
+}
+}
+public class Main {
+     public static void main(String[] args) throws MyException{
+          int age=20;
+          try{
+             if(age<18){
+             throw new MyException("he is not elegible to vote");
+		}else{
+
+		}
+          }
+          catch(MyException ex){
+          System.out.println(ex.getMessage());
+}
+             
+         }
+
+}
+
+}
+HashMap<Integer,String> hm=new HashMap<>();
+hm.put(1,'santhi');
+hm.put(2,'meetali');
+hm.put(3.'neha');
+System.out.println(hm);
+for(Map.Entry<Integer,String> entry:map.entrySet()){
+System.out.println(entry.getKey()+" "+entry.getValue());
+}
+class Student{
+    int id:
+    String name;
+    publiStudent
+}
+class NameComparator implements Comparator<Student>{
+     public int compare(Student obj1,Student obj2){
+       return obj1.name.compareTo(obj2.name);
+     
+
+}
+
+public class Main{
+public static void main(String[] args){
+      Student s1=new Student(1,'santhi');
+      Student s1=new Student(2,'santhi1');
+      List<Student> list=Arrays.asList(s1,s2);
+      Collections.sort();
+      list.stream().filter(x->x.getName()).
+
+      list.sorted((i1,i2)->i1.getName().compareTo(i2.getName()))
+      .forEach(System.out::println);
+
+
+}
+}
+
+List<Integer> list=Arrays.asList(3,2,6,7,8);
+System.out.println(list.stream().min((i1,i2)->i1.compareTo(i2));
+String[] strs={"santhi","usha","neha"};
+Stream.of(strs).filter(x->x.startsWith("s")).forEach(System.out:println);
+
+int a=5;
+int b=8;
+a=a+b;
+b=a-b;
+a=a-b;
+int[] arr={1,2,3,5};  
+int n=arr.length+1;
+int expected_sum=(n*(n+1))/2;
+int actual_sum=0;
+for(int i:arr){
+   actual_sum=actual_sum+i;
+}
+System.out.println(expected_sum-actual_sum);
+
+Alter table students add column name varchar(50);
+create table if not exists(
+    rollno,name,city,marks
+   select city,count(rollno) from students group by city having marks>90;
+select * from students
+left join branches on students.id=branches.branchid;=
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,884 @@
+                                  -----------------------------------------------------Core Java-----------------------------------------------------
+
+1.jvm,jre,jdk,jit
+
+2.variables,data types, operators, control statements, type casting Amma@1027
+
+3.Classes and Objects: Defining classes, creating objects, constructors
+Methods: Method declaration, method overloading
+Encapsulation: Access modifiers (private, protected, public), getters/setters
+Inheritance: Superclass, subclass, extends, method overriding
+Polymorphism: Method overriding vs method overloading
+Abstraction: Abstract classes, methods, interfaces
+Interfaces: Declaring interfaces, implementing interfaces
+Composition vs. Inheritance: Design considerations
+
+4.Java Collections Framework
+Overview of Collections: List, Set, Map, Queue
+List Interface: ArrayList, LinkedList, Vector, Stack
+Set Interface: HashSet, LinkedHashSet, TreeSet
+Map Interface: HashMap, LinkedHashMap, TreeMap, Hashtable
+Queue Interface: PriorityQueue, Deque, LinkedList
+Iterator: Using iterators to traverse collections
+Generics: Using generics with collections, type safety
+
+5.String Handling in Java
+String Class: String manipulation (concatenation, length, comparison)
+StringBuffer and StringBuilder: Mutable strings
+String Methods: substring(), split(), indexOf(), replace()
+String Pool: String interning, intern()
+Regular Expressions (Regex): Pattern matching using Pattern and Matcher
+
+6.Exception Handling
+Types of Exceptions: Checked vs. unchecked exceptions
+Try, Catch, Finally: Handling exceptions
+Throw and Throws: Propagating exceptions
+Custom Exceptions: Creating custom exception classes
+Multiple Exceptions: Handling multiple exceptions in a single block
+
+7.Input and Output (I/O)
+Streams: Byte streams vs. character streams
+File I/O: Reading and writing files using FileInputStream, FileOutputStream, BufferedReader, BufferedWriter
+Serialization and Deserialization: Saving and retrieving objects to/from files
+Java NIO (New I/O): Path, Files, FileChannel, ByteBuffer
+Scanner Class: Reading input from various sources (keyboard, file, etc.)
+
+8.Multithreading and Concurrency
+Thread Basics: Creating and running threads
+Thread Lifecycle: States of a thread (New, Runnable, Blocked, Waiting, Terminated)
+Thread Synchronization: synchronized keyword, thread safety, race conditions
+Executor Framework: Using ExecutorService for thread management
+Concurrency Utilities: CountDownLatch, Semaphore, CyclicBarrier, ReentrantLock
+Thread Communication: wait(), notify(), notifyAll()
+
+9.Java Memory Management
+Heap and Stack Memory: Memory allocation in Java
+Garbage Collection: Automatic garbage collection, finalize(), garbage collection algorithms
+Memory Leaks: Identifying and avoiding memory leaks
+References: Strong, weak, soft, and phantom references
+
+10.Java 8 Features
+Lambda Expressions: Functional programming in Java
+Functional Interfaces: Runnable, Comparator, Consumer, Function, etc.
+Streams API: Processing collections with streams (map(), filter(), reduce(), collect())
+Optional Class: Avoiding NullPointerException with Optional
+Default and Static Methods in Interfaces: Enhancing interfaces with default methods
+Method References: Using existing methods as lambda expressions
+
+11.Java Reflection API
+Reflection Basics: Inspecting and modifying classes, methods, and fields at runtime
+Class Class: Getting information about classes (getName(), getSuperclass(), etc.)
+Accessing Methods and Fields: Dynamically invoking methods or accessing fields
+Annotations: Using and creating custom annotations
+
+12.Java Database Connectivity (JDBC)
+Introduction to JDBC: Connecting Java applications to databases
+JDBC Architecture: Driver types, establishing database connections
+Executing SQL Queries: Statement, PreparedStatement, CallableStatement
+ResultSet: Retrieving and processing query results
+Transactions: Managing database transactions (commit, rollback)
+
+13.Design Patterns in Java
+Creational Patterns: Singleton, Factory, Abstract Factory, Builder, Prototype
+Structural Patterns: Adapter, Composite, Proxy, Bridge, Decorator
+Behavioral Patterns: Observer, Strategy, Command, Template Method, Chain of Responsibility
+SOLID Principles: Principles for object-oriented design
+
+14.
+Networking in Java
+Socket Programming: Creating client-server applications
+TCP vs. UDP: Differences and use cases
+URL and HttpURLConnection: Working with URLs and making HTTP requests
+Java Networking API: ServerSocket, Socket, DatagramSocket
+
+15.Java 9+ Features
+Modular Programming: Introduction to modules in Java 9 (module-info.java)
+JShell: Interactive Java shell
+Private Methods in Interfaces: Defining private methods inside interfaces
+Enhanced JDK APIs: New APIs introduced in later Java versions
+
+16.Unit Testing and Frameworks
+JUnit: Writing unit tests in Java using JUnit
+Mockito: Mocking dependencies for unit tests
+TestNG: Another popular testing framework
+Assertion: assert statements and verifying test outcomes
+
+17.Unit Testing and Frameworks
+JUnit: Writing unit tests in Java using JUnit
+Mockito: Mocking dependencies for unit tests
+TestNG: Another popular testing framework
+Assertion: assert statements and verifying test outcomes
+
+18.These topics provide a thorough foundation for Core Java. 
+As you progress, you can explore advanced Java concepts like
+Java EE (Enterprise Edition), Spring Framework, JavaFX (for building GUI applications), and Java Microservices.
+
+
+
+
+
+
+      ------------------------------------------------------------------------------Spring Boot-------------------------------------------------------------------------
+
+1. Introduction to Spring Boot
+What is Spring Boot?: Overview and purpose of Spring Boot.
+Advantages of Spring Boot: Convention over configuration, rapid development, embedded server support, minimal setup.
+Spring Boot vs. Spring Framework: Key differences between Spring Boot and traditional Spring (Spring 4/5).
+Spring Boot Features:
+Embedded Servers (Tomcat, Jetty, Undertow)
+Auto Configuration
+Spring Boot Starters
+Actuator for application monitoring
+Spring Boot DevTools for development
+Spring Boot CLI (Command-Line Interface)
+
+2. Setting Up Spring Boot Application
+Spring Initializr: Using the Spring Initializr (https://start.spring.io) to bootstrap a Spring Boot application.
+Spring Boot Application Structure: How a typical Spring Boot application is organized.
+@SpringBootApplication: Main annotation that combines @EnableAutoConfiguration, @ComponentScan, and @Configuration.
+application.properties or application.yml: Configuration files.
+Main Application Class: The entry point of the Spring Boot application.
+public static void main(String[] args)
+SpringApplication.run(...)
+
+3. Spring Boot Starters
+What are Spring Boot Starters?: Pre-configured dependencies to get started quickly with common use cases.
+Popular Starters:
+spring-boot-starter-web: For web applications, includes embedded Tomcat, Spring MVC, etc.
+spring-boot-starter-data-jpa: For JPA/Hibernate-based data access.
+spring-boot-starter-thymeleaf: For using Thymeleaf as the templating engine.
+spring-boot-starter-security: For adding Spring Security to your application.
+spring-boot-starter-test: For unit and integration testing.
+spring-boot-starter-logging: For logging configuration.
+
+4. Spring Boot Auto Configuration
+What is Auto Configuration?: Automatic configuration of Spring beans based on the dependencies present in the classpath.
+@EnableAutoConfiguration: Enables the auto-configuration feature in Spring Boot.
+@Conditional annotations: How Spring Boot decides what to configure based on the environment (e.g., @ConditionalOnClass, @ConditionalOnMissingBean).
+
+5. Spring Boot Actuator
+What is Spring Boot Actuator?: Provides production-ready features to monitor and manage your application.
+Health Check: Built-in /actuator/health endpoint to check the status of your application.
+Metrics: Exposes application metrics, such as JVM health, HTTP requests, and more.
+Auditing and Logging: Tracking user activity and audit information.
+Environment Info: Access to environment properties like system properties, environment variables, and more via /actuator/env.
+Custom Endpoints: How to create custom actuator endpoints.
+
+6. Spring Boot Application Properties
+Configuration in application.properties or application.yml:
+Defining application-specific configurations (e.g., database URL, server port, etc.).
+Profiles: Managing different configurations for different environments (e.g., development, production) using @Profile.
+External Configuration: Loading properties from external files, environment variables, and command-line arguments.
+
+7. Spring Boot Data Access
+Spring Data JPA with Hibernate: Working with relational databases.
+Repository Layer: Using JpaRepository, CrudRepository, and PagingAndSortingRepository for CRUD operations.
+Spring Boot with NoSQL: Integration with NoSQL databases (MongoDB, Cassandra, etc.).
+Transaction Management: Using @Transactional for managing transactions in Spring Boot.
+Database Migrations with Flyway or Liquibase: Automated database schema migrations.
+
+8. Spring Boot Web Applications
+Spring MVC: Building web applications with Spring MVC.
+Controllers (@Controller, @RestController), Request Mapping (@RequestMapping, @GetMapping, @PostMapping)
+Model and View: Returning data and views.
+RESTful Web Services: Building REST APIs with Spring Boot.
+Using @RestController to handle HTTP requests and responses in JSON/XML format.
+Exception Handling in REST APIs.
+Content Negotiation.
+Embedded Servers: Tomcat, Jetty, and Undertow are embedded by default in Spring Boot.
+Thymeleaf: Templating engine for server-side rendering of HTML views.
+
+9. Spring Boot Security
+Spring Security: Integrating Spring Security for authentication and authorization.
+Basic Authentication: Configuring username and password-based authentication.
+Form-based Authentication: Securing web pages with form authentication.
+JWT (JSON Web Token): Securely transmitting information between client and server.
+OAuth2 and SSO: Implementing OAuth2 for third-party login (e.g., Google, Facebook).
+Role-Based Access Control (RBAC): Restricting access based on user roles.
+
+10. Spring Boot Testing
+Unit Testing with JUnit: Writing unit tests for your application components.
+MockMvc: Testing your controllers with HTTP requests.
+Spring Boot Test Annotations:
+@SpringBootTest: For integration testing with Spring Boot.
+@MockBean: For mocking beans in a test.
+@DataJpaTest: For JPA tests.
+@WebMvcTest: For testing Spring MVC controllers.
+Testing REST APIs: Using MockMvc or libraries like RestTemplate for integration testing of RESTful endpoints.
+
+11. Spring Boot with Messaging
+Spring Boot with Kafka: Integrating with Kafka for messaging.
+Spring Boot with RabbitMQ: Messaging with RabbitMQ.
+JMS (Java Message Service): Setting up JMS queues and topics.
+Asynchronous Messaging: Asynchronous processing with message queues.
+
+12. Spring Boot Batch Processing
+Spring Batch: Performing batch jobs, such as reading, processing, and writing data.
+Batch Job Configuration: Configuring jobs with JobBuilderFactory and StepBuilderFactory.
+ItemReader, ItemProcessor, ItemWriter: Working with batch processing components.
+
+13. Spring Boot Microservices
+Microservice Architecture: Building microservices with Spring Boot.
+Spring Cloud: Tools to build distributed systems (e.g., configuration management, service discovery, circuit breakers, etc.).
+Spring Cloud Config: Centralized configuration management.
+Service Discovery: Using Eureka for service registration and discovery.
+API Gateway: Using Spring Cloud Gateway or Zuul as a reverse proxy.
+Spring Cloud Sleuth and Zipkin: Distributed tracing for microservices.
+Resilience4j: Fault tolerance and resilience patterns for microservices (e.g., circuit breaker).
+
+14. Spring Boot with Docker and Kubernetes
+Dockerizing Spring Boot Applications: Packaging Spring Boot applications in Docker containers.
+Spring Boot with Kubernetes: Deploying Spring Boot applications in Kubernetes clusters.
+CI/CD with Spring Boot: Setting up continuous integration and deployment pipelines.
+
+15. Spring Boot Profiles and Environments
+Using Profiles: Managing application settings for different environments (e.g., dev, test, prod).
+@Profile Annotation: Creating beans for specific profiles.
+Active Profiles: Setting active profiles using application.properties, command-line arguments, or environment variables.
+
+16. Spring Boot Performance Optimization
+JVM Tuning: Optimizing JVM settings for performance.
+Caching: Using @Cacheable, @CacheEvict for caching with Spring Boot.
+Asynchronous Processing: Using @Async for non-blocking tasks.
+Monitoring and Profiling: Profiling the application, analyzing memory usage, and optimizing resource usage.
+
+17. Spring Boot CLI (Command-Line Interface)
+Introduction to Spring Boot CLI: Running and testing Spring Boot applications from the command line.
+Creating Spring Boot Applications Using CLI: Quickly bootstrapping applications using Groovy-based scripts.
+
+18. Spring Boot with Cloud and Serverless
+Deploying to the Cloud: Running Spring Boot applications on cloud platforms (e.g., AWS, Google Cloud, Azure).
+Serverless with Spring Boot: Running Spring Boot applications in serverless environments (e.g., AWS Lambda).
+
+
+
+-----------------------------------------------------------jpa/hibernate---------------------------------------------------------------
+
+1. Introduction to JPA and Hibernate
+JPA Overview: JPA is a Java specification for managing, persisting, and accessing data between Java objects and a relational database.
+Hibernate Overview: Hibernate is an ORM framework and an implementation of the JPA specification. It provides advanced features such as caching, lazy loading, and automatic schema generation.
+JPA vs Hibernate: JPA is a specification, while Hibernate is a framework that implements JPA and adds extra features beyond the specification.
+ORM (Object-Relational Mapping): Mapping Java objects to relational database tables and vice versa.
+Advantages of JPA/Hibernate:
+Reduces boilerplate JDBC code.
+Simplifies data retrieval and persistence.
+Provides caching and performance optimizations.
+Supports transaction management.
+Enables a consistent model for accessing relational data..
+
+2. JPA/Hibernate Configuration
+Persistence Unit: The fundamental concept of JPA. A persistence unit is defined in the persistence.xml file.
+Location: META-INF/persistence.xml
+Key elements: <persistence-unit>, <class>, <properties>
+Hibernate Configuration: You can also configure Hibernate using hibernate.cfg.xml or programmatically through annotations or a configuration class.
+Example:
+xml
+Copy
+<hibernate-configuration>
+    <session-factory>
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+        <property name="hibernate.hbm2ddl.auto">update</property>
+        <property name="hibernate.show_sql">true</property>
+    </session-factory>
+</hibernate-configuration>
+Spring Data JPA Configuration: If using Spring Boot or Spring Framework, configuration can be simplified through application.properties or application.yml.
+
+3. Entity Mapping
+Entity Class: A class that is mapped to a table in the database. Marked with @Entity annotation.
+java
+Copy
+@Entity
+public class Employee {
+    @Id
+    private Long id;
+    private String name;
+    private String department;
+}
+@Entity: Marks a class as a JPA entity.
+@Table: Defines the table name in the database.
+java
+Copy
+@Table(name = "employee_table")
+Primary Key Mapping:
+@Id: Specifies the primary key.
+@GeneratedValue: Automatically generates the primary key.
+Example: @GeneratedValue(strategy = GenerationType.IDENTITY)
+Entity Life Cycle: The various states of an entity in JPA (Transient, Persistent, Detached).
+@Transient: Marks a field that should not be persisted to the database.
+
+4. Mapping Entity Relationships
+One-to-One Relationship: A relationship where one entity is associated with only one other entity.
+Example:
+java
+Copy
+@OneToOne
+@JoinColumn(name = "address_id")
+private Address address;
+One-to-Many Relationship: A relationship where one entity is associated with multiple entities.
+Example:
+java
+Copy
+@OneToMany(mappedBy = "employee")
+private Set<Project> projects;
+Many-to-One Relationship: A relationship where multiple entities are associated with one entity.
+Example:
+java
+Copy
+@ManyToOne
+@JoinColumn(name = "department_id")
+private Department department;
+Many-to-Many Relationship: A relationship where multiple entities are associated with multiple entities.
+Example:
+java
+Copy
+@ManyToMany
+@JoinTable(
+    name = "student_course",
+    joinColumns = @JoinColumn(name = "student_id"),
+    inverseJoinColumns = @JoinColumn(name = "course_id"))
+private Set<Course> courses;
+
+5. Fetching Strategies
+Lazy Loading: Data is fetched only when it’s accessed (default for @OneToMany, @ManyToOne).
+Example: @OneToMany(fetch = FetchType.LAZY)
+Eager Loading: Data is fetched immediately when the entity is loaded.
+Example: @OneToMany(fetch = FetchType.EAGER)
+N+1 Query Problem: A common problem in ORM where multiple queries are executed to load data.
+
+6. JPQL (Java Persistence Query Language)
+JPQL Overview: JPQL is a query language similar to SQL but works with entities and their properties, not tables.
+Basic JPQL Syntax:
+java
+Copy
+String query = "SELECT e FROM Employee e WHERE e.department = :dept";
+List<Employee> employees = entityManager.createQuery(query, Employee.class)
+                                       .setParameter("dept", "HR")
+                                       .getResultList();
+Named Queries: Predefined queries in the entity class.
+java
+Copy
+@NamedQuery(name = "Employee.findByDepartment", query = "SELECT e FROM Employee e WHERE e.department = :dept")
+Criteria API: A type-safe, object-oriented approach to create queries programmatically.
+java
+Copy
+CriteriaBuilder cb = entityManager.getCriteriaBuilder();
+CriteriaQuery<Employee> query = cb.createQuery(Employee.class);
+Root<Employee> employee = query.from(Employee.class);
+query.select(employee).where(cb.equal(employee.get("department"), "HR"));
+List<Employee> employees = entityManager.createQuery(query).getResultList();
+
+7. Transactions in JPA
+Transaction Management: JPA provides both container-managed and application-managed transactions.
+EntityManager: The interface for performing CRUD operations.
+Transactional Annotations:
+@Transactional: Marks methods or classes for transaction management.
+Example: @Transactional(readOnly = true)
+Transaction Propagation: Determines how transactions are handled in nested methods (e.g., REQUIRED, REQUIRES_NEW).
+
+8. Cascading in JPA
+Cascading Operations: Allows propagation of persistence operations to related entities.
+Types of Cascade Operations:
+CascadeType.PERSIST
+CascadeType.MERGE
+CascadeType.REMOVE
+CascadeType.REFRESH
+CascadeType.ALL
+Example:
+java
+Copy
+@OneToMany(cascade = CascadeType.ALL)
+private Set<Project> projects;
+
+9. Inheritance Mapping
+Single Table Inheritance: All entities in the hierarchy are mapped to a single table.
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+Joined Inheritance: Each entity in the hierarchy is mapped to a separate table.
+@Inheritance(strategy = InheritanceType.JOINED)
+Table Per Class Inheritance: Each entity in the hierarchy is mapped to a separate table.
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+
+10. EntityManager and Session
+EntityManager: Interface for interacting with the persistence context (used in JPA).
+Session: The Hibernate equivalent of EntityManager in JPA.
+EntityManager Methods:
+persist(): Adds a new entity to the persistence context.
+merge(): Updates an existing entity.
+find(): Retrieves an entity by its primary key.
+remove(): Deletes an entity.
+flush(): Synchronizes the persistence context with the database.
+Session: Hibernate’s version of the EntityManager, used for managing Hibernate sessions.
+
+11. Caching in Hibernate/JPA
+First-Level Cache (Session Cache): A mandatory cache that exists within the session and is automatically used by Hibernate.
+Second-Level Cache: A cache shared across sessions. Managed by a provider like Ehcache, Infinispan, or Redis.
+Query Cache: Caches the result of queries to avoid redundant database calls.
+Caching Annotations:
+@Cacheable: Marks an entity to be cacheable.
+@Cache: Specifies caching behavior.
+
+12. Batch Processing in Hibernate
+Batching: Optimizing performance by reducing the number of SQL statements executed by grouping them into a batch.
+Hibernate Batch Processing: Configured in Hibernate to execute a group of insert, update, or delete statements in a single round-trip.
+
+13. Handling Concurrency in JPA/Hibernate
+Optimistic Locking: Allows multiple transactions to read the same data but ensures no conflict by verifying a version number or timestamp.
+Example: @Version
+Pessimistic Locking: Ensures that a transaction has exclusive access to an entity or table row until the transaction is complete.
+Example: `entityManager.lock
+
+
+
+        ----------------------------------------------------SQL-------------------------------------------------------------
+
+1. Database Basics
+Introduction to SQL: Overview of SQL, Data Manipulation Language (DML), Data Definition Language (DDL), Data Control Language (DCL), Data Query Language (DQL).
+MySQL Architecture: How MySQL processes SQL queries, and the concept of tables, databases, and schemas.
+Creating and Managing Databases:
+CREATE DATABASE – Creating a database.
+SHOW DATABASES – List all databases.
+DROP DATABASE – Deleting a database.
+Selecting a Database:
+USE database_name – Switching to a specific database.
+
+2. Tables and Schemas
+Creating Tables:
+CREATE TABLE table_name (...); – Defining columns, data types, constraints, and defaults.
+Modifying Tables:
+ALTER TABLE – Add, drop, or modify columns or constraints.
+ADD COLUMN, DROP COLUMN, MODIFY COLUMN
+Deleting Tables:
+DROP TABLE table_name – Deleting a table.
+Showing Table Structure:
+DESCRIBE table_name – View the structure of a table.
+SHOW TABLES – List all tables in the current database.
+Renaming Tables:
+RENAME TABLE old_name TO new_name
+
+3. Data Types
+Numeric Data Types:
+INT, TINYINT, SMALLINT, BIGINT, FLOAT, DOUBLE, DECIMAL
+Character Data Types:
+CHAR, VARCHAR, TEXT, TINYTEXT, MEDIUMTEXT, LONGTEXT
+Date and Time Data Types:
+DATE, TIME, DATETIME, TIMESTAMP, YEAR
+Other Data Types:
+BLOB, ENUM, SET, JSON, BIT
+
+4. Basic SQL Queries (DQL)
+SELECT Statement:
+SELECT * FROM table_name; – Selecting all columns.
+SELECT column1, column2 FROM table_name; – Selecting specific columns.
+Filtering Data:
+WHERE clause – Filtering rows based on conditions.
+Comparison Operators: =, !=, >, <, >=, <=, BETWEEN, IN, LIKE, IS NULL
+Logical Operators: AND, OR, NOT
+Sorting Data:
+ORDER BY clause – Sorting data in ascending (ASC) or descending (DESC) order.
+Limiting Results:
+LIMIT – Restricting the number of rows returned.
+Distinct Values:
+SELECT DISTINCT column_name FROM table_name; – Selecting unique values.
+
+5. Aggregate Functions and Grouping
+Aggregate Functions:
+COUNT(), SUM(), AVG(), MIN(), MAX()
+GROUP BY:
+Grouping results based on one or more columns.
+Example: SELECT column_name, COUNT(*) FROM table_name GROUP BY column_name;
+HAVING:
+Filtering grouped results using conditions (like WHERE but for groups).
+Example: SELECT column_name, COUNT(*) FROM table_name GROUP BY column_name HAVING COUNT(*) > 1;
+
+6. Joins and Relationships
+Inner Join:
+SELECT * FROM table1 INNER JOIN table2 ON table1.id = table2.id; – Fetching data based on matching columns.
+Left Join (or Left Outer Join):
+SELECT * FROM table1 LEFT JOIN table2 ON table1.id = table2.id; – Includes all rows from the left table, even if no match exists in the right table.
+Right Join (or Right Outer Join):
+SELECT * FROM table1 RIGHT JOIN table2 ON table1.id = table2.id; – Includes all rows from the right table, even if no match exists in the left table.
+Full Join (or Full Outer Join):
+MySQL does not support full outer joins natively, but you can simulate it by combining LEFT JOIN and RIGHT JOIN.
+Cross Join:
+SELECT * FROM table1 CROSS JOIN table2; – Produces the Cartesian product of two tables.
+Self Join:
+Joining a table with itself, commonly using aliases.
+Example: SELECT A.id, B.id FROM table_name A, table_name B WHERE A.id = B.parent_id;
+
+7. Subqueries
+Subqueries in SELECT:
+Example: SELECT column1 FROM table_name WHERE column2 = (SELECT MAX(column2) FROM table_name);
+Subqueries in WHERE:
+Example: SELECT * FROM table_name WHERE column1 IN (SELECT column1 FROM another_table);
+Correlated Subqueries: Subqueries that depend on the outer query.
+Example: SELECT * FROM table_name t1 WHERE EXISTS (SELECT 1 FROM table_name t2 WHERE t1.id = t2.id);
+
+8. Set Operations
+UNION:
+Combines the results of two or more SELECT statements.
+SELECT column1 FROM table1 UNION SELECT column1 FROM table2;
+INTERSECT: MySQL does not directly support INTERSECT, but can be simulated using INNER JOIN.
+EXCEPT: MySQL does not directly support EXCEPT, but can be simulated using NOT IN or LEFT JOIN.
+
+9. Data Modification (DML)
+INSERT INTO:
+Adding data into a table.
+Example: INSERT INTO table_name (column1, column2) VALUES (value1, value2);
+UPDATE:
+Modifying existing records.
+Example: UPDATE table_name SET column1 = value1 WHERE condition;
+DELETE:
+Deleting rows from a table.
+Example: DELETE FROM table_name WHERE condition;
+REPLACE INTO:
+Replaces existing rows with new data. It’s like INSERT but updates rows if they exist.
+Example: REPLACE INTO table_name (column1, column2) VALUES (value1, value2);
+TRUNCATE:
+Removes all records from a table, but keeps the table structure.
+Example: TRUNCATE TABLE table_name;
+
+10. Indexes and Keys
+Primary Key:
+A unique identifier for each row in a table.
+Example: PRIMARY KEY (column_name)
+Foreign Key:
+A key used to link two tables.
+Example: FOREIGN KEY (column_name) REFERENCES other_table (column_name)
+Unique Key:
+Ensures all values in a column are unique.
+Example: UNIQUE (column_name)
+Indexes:
+Speed up data retrieval.
+CREATE INDEX index_name ON table_name(column_name);
+Composite Indexes:
+Index on multiple columns.
+Example: CREATE INDEX idx_name ON table_name(column1, column2);
+Full-text Indexes:
+Used for full-text search in textual columns.
+
+11. Transactions
+Transaction Basics: Ensuring ACID (Atomicity, Consistency, Isolation, Durability) properties for database operations.
+Transaction Commands:
+START TRANSACTION – Starts a transaction.
+COMMIT – Saves the changes made during the transaction.
+ROLLBACK – Reverts the changes made during the transaction.
+Savepoints: Create a point in a transaction to which you can roll back.
+Example: SAVEPOINT savepoint_name;
+
+12. Views
+Creating Views: Virtual tables based on SELECT statements.
+Example: CREATE VIEW view_name AS SELECT column1, column2 FROM table_name;
+Using Views: Treat views like tables in queries.
+Updating Views: You can sometimes update data through views.
+Dropping Views: Deleting a view.
+Example: DROP VIEW view_name;
+
+13. Stored Procedures and Functions
+Stored Procedures:
+Precompiled SQL statements that can be executed repeatedly.
+Example:
+sql
+Copy
+CREATE PROCEDURE proc_name()
+BEGIN
+    SELECT * FROM table_name;
+END;
+Stored Functions:
+Functions that return a value and can be used in SQL expressions.
+Example:
+sql
+Copy
+CREATE FUNCTION func_name() RETURNS INT
+BEGIN
+
+
+
+             -----------------------------------------------------------------Angular------------------------------------------------------------------
+
+
+1. Introduction to Angular
+What is Angular?: Overview of Angular, a TypeScript-based, open-source front-end framework.
+Angular vs React vs Vue: Comparing Angular with other popular front-end frameworks and libraries.
+Single Page Application (SPA): Understanding SPAs and how Angular supports building them.
+Angular Architecture: Components, Modules, Services, Directives, Pipes, Dependency Injection, and Routing.
+
+2. Setting Up Angular
+Installation: Setting up Angular CLI (Command Line Interface) and creating a new Angular project using:
+npm install -g @angular/cli
+ng new project-name
+Running the Development Server: Using ng serve to run the Angular application in a local development environment.
+Folder Structure: Understanding the default Angular project structure, such as src/app, src/assets, src/environments, etc.
+
+3. TypeScript in Angular
+Introduction to TypeScript: Overview of TypeScript, its features, and why it is used in Angular.
+TypeScript Data Types: Basic data types like string, number, boolean, any, array, tuple, enum, void, null, undefined.
+Classes and Interfaces: Working with classes and interfaces to define object shapes.
+Modules and Namespaces: Using modules to organize code and namespaces for encapsulation.
+TypeScript Decorators: Understanding how Angular uses decorators (e.g., @Component, @Injectable).
+Generics in TypeScript: Working with generics in TypeScript to create reusable components and services.
+
+4. Angular Components
+Creating Components: Using ng generate component or ng g c to create components.
+Component Decorator: Using the @Component decorator to define a component with metadata (e.g., selector, templateUrl, styleUrls).
+Component Lifecycle Hooks:
+ngOnInit(), ngOnChanges(), ngDoCheck(), ngOnDestroy(), ngAfterViewInit(), ngAfterContentInit().
+Component Interaction:
+Input: Passing data from parent to child using the @Input() decorator.
+Output: Passing data from child to parent using the @Output() decorator and EventEmitter.
+Template and Binding:
+Data Binding: One-way ({{ }}), two-way ([(ngModel)]), and event binding ((click)).
+Property Binding: [property]="value"
+Event Binding: (event)="handler"
+Two-way Binding: [(ngModel)]
+Directives: Using built-in directives like *ngIf, *ngFor, ngClass, ngStyle, etc.
+
+5. Angular Modules
+Modules in Angular: Organizing Angular applications into modules using the @NgModule decorator.
+App Module: The root module that bootstraps the application.
+Feature Modules: Creating feature-specific modules for better organization.
+Lazy Loading: Loading modules only when needed, using Angular's Router and loadChildren.
+Shared Module: Creating a shared module to import common components, directives, and pipes.
+Core Module: Creating a core module for singleton services and shared application logic.
+
+6. Angular Services and Dependency Injection
+Services in Angular: Creating and using services to share data and logic across components.
+Dependency Injection (DI): How Angular injects services into components and other services.
+Service Lifetimes: Defining services at different levels: root, component, and module.
+HttpClient: Using Angular’s HttpClient module to make HTTP requests.
+Observables and RxJS: Working with asynchronous data streams using Observables and operators from RxJS.
+Subjects and BehaviorSubjects: Managing state in services using RxJS Subjects and BehaviorSubjects.
+
+7. Routing in Angular
+Angular Router: Configuring and using the Angular Router to navigate between views.
+Defining Routes: Setting up route paths, components, and navigation parameters.
+RouterLink: Using the routerLink directive to navigate to different views.
+Route Guards: Protecting routes using CanActivate, CanDeactivate, and other guards.
+Lazy Loading with Router: Loading modules on demand using the loadChildren property in route configuration.
+Nested Routes: Configuring child routes and nested routes for complex page structures.
+Query Parameters and Route Parameters: Passing and retrieving parameters in the URL.
+
+8. Forms in Angular
+Template-Driven Forms: Using Angular's ngModel directive for simple form handling.
+Reactive Forms: Using Angular's FormGroup, FormControl, and FormBuilder to create more complex, programmatically controlled forms.
+Validation: Adding built-in validations (required, minlength, maxlength, etc.) and custom validation logic.
+Form Arrays: Handling dynamic form controls using FormArray.
+Handling Form Submission: Using ngSubmit and handling form values and validity in the component.
+
+9. Angular Directives
+Built-in Directives:
+Structural Directives: *ngIf, *ngFor, *ngSwitch.
+Attribute Directives: ngClass, ngStyle, ngModel, ngForTrackBy.
+Custom Directives: Creating custom attribute and structural directives using @Directive.
+Renderer2: Manipulating DOM safely using Angular's Renderer2 instead of directly accessing the DOM.
+
+10. Pipes in Angular
+Built-in Pipes: Formatting data for display using built-in pipes like date, currency, json, uppercase, lowercase, percent, async, etc.
+Custom Pipes: Creating custom pipes to transform data in templates.
+Pure and Impure Pipes: Understanding the difference and when to use each type of pipe.
+
+11. HTTP and API Integration
+HTTPClient Module: Making HTTP requests to a backend server using Angular’s HttpClient.
+GET, POST, PUT, DELETE Requests: Using the appropriate HTTP methods to interact with a RESTful API.
+Observables in HTTP: Handling asynchronous HTTP responses using RxJS Observables and operators (map, catchError, switchMap).
+Interceptors: Modifying or handling HTTP requests and responses globally using HttpInterceptor.
+
+12. State Management in Angular
+Services for State: Using services to manage application state.
+NgRx: Implementing state management with NgRx (Redux-style pattern for Angular).
+Store, Actions, Reducers, Effects, Selectors.
+Akita: A state management library for Angular with a simpler API than NgRx.
+BehaviorSubject: Using BehaviorSubject from RxJS to manage state in components and services.
+Local Storage & Session Storage: Using the browser’s localStorage or sessionStorage for client-side state persistence.
+
+13. Testing in Angular
+Unit Testing with Jasmine: Writing unit tests for Angular components, services, and pipes using Jasmine framework.
+TestBed: Configuring and initializing the Angular testing environment using TestBed.
+Component Testing: Testing the behavior, input/output, and DOM rendering of components.
+HTTP Testing: Mocking HTTP requests and testing API integrations.
+End-to-End Testing with Protractor: Writing end-to-end tests to simulate real user behavior in Angular applications.
+Mocking and Spying: Using Jasmine’s spyOn() to mock services and methods for unit testing.
+
+14. Performance Optimization in Angular
+Lazy Loading: Loading modules only when needed to improve initial load time.
+AOT Compilation: Ahead-of-Time (AOT) compilation to compile Angular templates and components before the application runs.
+Change Detection Strategy: Using ChangeDetectionStrategy.OnPush to optimize change detection in Angular components.
+TrackBy with ngFor: Improving the performance of *ngFor loops with trackBy.
+Tree Shaking: Removing unused code from the final bundle to optimize application size.
+Code Splitting: Splitting the application into smaller bundles that can be loaded on demand.
+Service Workers and PWA: Configuring Angular to work as a Progressive Web App (PWA) with service workers for offline support.
+
+15. Deployment and Building Angular Applications
+Building the Application
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                 ---------------------------------------------------------------microservices---------------------------------------------------------------
+
+
+1. Introduction to Microservices
+What are Microservices?: Microservices are a set of small, independent services that communicate over lightweight protocols like HTTP, REST, or messaging systems.
+Microservices vs Monolithic Architecture:
+Monolithic: A single, unified application where all modules are tightly coupled.
+Microservices: Breaks down a monolithic application into smaller, independent services.
+Benefits of Microservices:
+Scalability
+Independent deployability
+Fault isolation
+Technology stack flexibility
+Easier maintenance and development
+Challenges in Microservices:
+Complexity of managing multiple services
+Distributed system challenges (e.g., network latency, failure handling)
+Data consistency
+Communication and versioning between services
+
+2. Designing Microservices
+Domain-Driven Design (DDD):
+Decomposing the application based on business domains or bounded contexts.
+Each microservice corresponds to a domain or a bounded context.
+Single Responsibility Principle: Each microservice should have a single, well-defined responsibility.
+Service Boundaries: Properly defining the boundaries of each microservice.
+Decomposition Strategies:
+By business capability: Each service corresponds to a business function (e.g., payment, user management).
+By sub-domain: Decomposing by DDD sub-domains (e.g., order management, product catalog).
+API Design: Designing RESTful APIs or using GraphQL for interaction between microservices.
+
+3. Microservices Communication
+Synchronous Communication:
+RESTful APIs (HTTP/JSON), gRPC, WebSockets.
+Asynchronous Communication:
+Message queues (RabbitMQ, Kafka, etc.), Event-driven architecture.
+Service Discovery:
+Services dynamically discover and communicate with each other (e.g., Netflix Eureka, Consul, etcd).
+API Gateway:
+A single entry point for all microservice requests, responsible for routing, load balancing, and authentication (e.g., Zuul, Spring Cloud Gateway).
+Event-Driven Architecture:
+Services communicate via events using brokers like Kafka, RabbitMQ, or AWS SNS/SQS.
+Request-Response Pattern: Traditional pattern where a service sends a request to another service and waits for the response.
+
+4. Microservices Patterns
+Service Discovery Pattern: Services register themselves with a discovery service and look up other services dynamically.
+API Gateway Pattern: An API Gateway serves as a reverse proxy, routing client requests to the appropriate backend service.
+Circuit Breaker Pattern: Prevents a service from making calls to another service that is failing, ensuring system stability.
+CQRS (Command Query Responsibility Segregation): Separates the read and write operations to improve performance and scalability.
+Event Sourcing: Persisting the state of the application as a sequence of events, enabling better scalability and recovery.
+Database per Service Pattern: Each microservice manages its own database, ensuring loose coupling.
+Strangler Fig Pattern: Gradually migrating from a monolithic to a microservices-based system by encapsulating parts of the monolith into microservices.
+Saga Pattern: Managing distributed transactions across services by using a series of local transactions and compensating actions in case of failure.
+
+5. Deployment Strategies
+Continuous Integration and Continuous Deployment (CI/CD): Automating the build, test, and deployment pipeline for microservices.
+Containers and Orchestration:
+Docker: Containerization of microservices.
+Kubernetes: Managing and orchestrating containers at scale.
+Service Mesh: Managing service-to-service communication (e.g., Istio, Linkerd).
+Immutable Infrastructure: Using version-controlled, stateless services to make deployment more reliable.
+Canary Deployments and Blue/Green Deployments: Gradual rollout of new versions to minimize the impact of failure.
+Rolling Updates: Updating microservices gradually to avoid downtime.
+
+6. Microservices Security
+Authentication and Authorization:
+OAuth 2.0, JWT (JSON Web Tokens), and OpenID Connect for secure API access.
+API Gateway Security: Ensuring all inbound traffic is routed through an API Gateway that handles authentication, authorization, and rate-limiting.
+Service-to-Service Security: Securing communication between microservices (e.g., mutual TLS, API keys).
+Encryption: Encrypting sensitive data both in transit (TLS/SSL) and at rest (AES, etc.).
+OAuth 2.0 and OpenID Connect: Standard protocols for authentication and authorization in microservices.
+
+7. Data Management in Microservices
+Data Consistency:
+Eventual Consistency: Accepting temporary inconsistencies across services and ensuring consistency in the long run (e.g., through event-driven architecture).
+Distributed Transactions: Handling transactions across multiple services (e.g., Sagas, two-phase commit).
+Database per Service: Each service has its own database to avoid tight coupling, but challenges arise in ensuring data consistency across services.
+Polyglot Persistence: Using different types of databases for different microservices based on their needs (e.g., SQL, NoSQL, in-memory).
+CQRS (Command Query Responsibility Segregation): Split databases into different models for reading and writing operations.
+Event Sourcing: Storing state changes as events, which enables services to replay events to reconstruct data.
+
+8. Monitoring and Logging in Microservices
+Centralized Logging: Collecting logs from different microservices in a centralized logging platform (e.g., ELK Stack, Fluentd).
+Distributed Tracing: Tracking requests as they travel through different microservices (e.g., Zipkin, Jaeger).
+Metrics and Health Checks: Monitoring the health and performance of microservices (e.g., Prometheus, Grafana).
+Service-Level Indicators (SLI), Service-Level Objectives (SLO), and Service-Level Agreements (SLA): Defining and measuring the reliability of services.
+Tracing: Tracking user requests as they move through multiple services to identify bottlenecks and failures.
+
+9. Resilience and Fault Tolerance
+Circuit Breaker Pattern: Preventing failures in one service from cascading to others (e.g., Netflix Hystrix, Resilience4j).
+Retry Pattern: Automatically retrying failed requests to microservices.
+Bulkhead Pattern: Isolating failures to prevent cascading failures across the system.
+Timeouts and Graceful Degradation: Setting appropriate timeouts and providing fallback behavior when services are unavailable.
+
+10. Microservices Testing
+Unit Testing: Testing individual components of a microservice.
+Contract Testing: Ensuring that interactions between services follow agreed-upon contracts (e.g., Spring Cloud Contract, Pact).
+Integration Testing: Testing interactions between multiple services.
+End-to-End Testing: Simulating real-world usage to test the entire system's functionality.
+Test Automation: Automating the testing pipeline to ensure rapid feedback during development.
+
+11. Microservices Patterns for Scalability and Performance
+Horizontal Scaling: Scaling services by adding more instances (e.g., load balancing, Kubernetes auto-scaling).
+Load Balancing: Distributing traffic across instances of a service to ensure reliability and availability (e.g., Nginx, HAProxy, Kubernetes).
+Caching: Using caching mechanisms (e.g., Redis, Memcached) to improve performance and reduce load on backend services.
+Event-Driven Microservices: Using events to decouple services and improve scalability.
+
+12. Microservices Challenges
+Complexity of Distributed Systems: Managing and monitoring multiple services, network latency, failure handling.
+Data Consistency: Achieving consistency in a distributed environment, especially in the presence of failures (Eventual consistency, CAP theorem).
+Versioning of APIs: Managing backward and forward compatibility in microservices.
+Inter-Service Communication Failures: Handling failures in inter-service communication (timeouts, retries, etc.).
+Testing in Distributed Systems: Challenges in testing microservices due to distributed nature.
+Service Discovery in Cloud: Managing dynamic environments and ensuring the proper discovery of services.
+
+13. Microservices Tools and Frameworks
+Spring Boot & Spring Cloud: Frameworks for building microservices in Java, providing features like service discovery, circuit breakers, and config management.
+Docker: Containerization for consistent environment across development, testing, and production.
+Kubernetes: Container orchestration for managing, scaling, and automating microservice deployments.
+Consul: Service discovery and configuration management.
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

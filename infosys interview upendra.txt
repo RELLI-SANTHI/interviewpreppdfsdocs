@@ -1,0 +1,102 @@
+deloitte interview questions:
+rest api
+write employee create api call --url -->postman lo iche 
+how to add query parameter to that url
+inheritance code ichi output guess cheyatam
+string program second unique character.
+count of character occurrences in a string.
+day to day em chestharu project lo
+string constant pool
+what is spring boot
+what is thread
+git fetch git pull differences
+component ki bean ki difference
+how you write join queries in your application      repository class lo raayochu using @query    or in entity class we can write  evo mappings
+api gateway
+how microservices communicate
+how you create application from scratch
+what is sprint  regarding agile
+singleton class java lo
+set allows duplicates?
+arraylist vs linked list
+internal working of hashmap?
+threading wise how concurrent hashmap works?
+
+Infosys interview questions
+java 8 features
+what is stream?
+exception handling ?
+arraylist linkedlist
+internal working of hashmap
+finding first non repeating character in a string
+alphanumeric string  save numbers in an array and do reverse
+project enti, work flow
+e module work chesaav
+day to day work em chesthaav
+agile emina work chesara
+git some commands
+oops code ichi e method call avvuddhi ani
+overloading and overriding examples
+project lo issue emina issue vasthe em chesthaav like logs ela check chesthaav alaa
+ioc container
+spring boot advantages disadvantages
+annotations some
+
+
+1.currently I am working on a project in Capgemini where my role is java full stack developer with angular.
+2.The client is Italian based bank and I am working on the application which deals with the sales process of the products offered by the bank.(bper).
+3.given offered products are like credit card, debit card, mortagage loans, home loans  etc.
+4.I am working on the mortgage loans.
+
+Infosys interview questions (my interview)
+1.aws services
+2.kubernetes service? types of services and explain?
+3.oops
+4.interface vs abstract classes
+5.string constant pool
+6.how you performed validations in your project
+7.joins practical question
+8.spring vs spring boot
+9.single ton design pattern
+10.why microservices
+11.loaddata from backend using httpclient    method in service
+12.what is service in angular
+13.angular life cycle hooks
+14.final variable with all cases
+15.have you used any asynchronous operations in your project
+
+
+Topics:
+Core java (design patterns also)
+java 8
+spring 
+spring boot
+jpa hibernate
+microservices
+sql
+html
+css
+java script
+angular
+git
+aws
+docker
+kubernetes
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,1027 @@
+1.public class Main {
+    public static boolean odds(int[] arr){
+      boolean b=false;
+    for(int i=0;i<arr.length;i++){
+      
+      if(arr[i]%2==1){
+        b=true;
+      }
+    }
+    return b;
+    }
+    public static void main(String[] args) {
+      int[] arr={2,4,10};
+      
+      System.out.println(odds(arr));
+  }
+}
+
+2.
+public class Main {
+    public static boolean odds(int[] arr){
+      boolean b=false;
+    for(int i=0;i<arr.length;i++){
+      
+      if(arr[i]%2==1){
+        b=true;
+      }
+    }
+    return b;
+    }
+    public static void main(String[] args) {
+      int[] arr={2,4,10};
+      
+      System.out.println(odds(arr));
+  }
+}
+3.
+public static void pal(String str){
+      int left=0;
+      int right=str.length()-1;
+      boolean b=true;
+      for(int i=0;i<str.length();i++){
+        if(str.charAt(left)!=str.charAt(right)){
+           b=false;
+           break;
+        }
+        else
+           left++;
+           right--;
+      }
+      if(b){
+        System.out.println("pal");
+      }
+      else
+        System.out.println("not pal");
+    }
+    public static void main(String[] args) {
+      String str="madam";
+      
+      pal(str);
+
+4.
+public static void pal(String str){
+      String str1="";
+      for(int i=0;i<str.length();i++){
+        if(str.charAt(i)!=' '){
+          str1=str1+str.charAt(i);
+        }
+      }
+      System.out.println(str1);
+      
+    }
+    public static void main(String[] args) {
+      String str="mad   am";
+      
+      pal(str);
+  }
+5.
+ public static void pal(String str){
+      String str1="";
+      for(int i=0;i<str.length();i++){
+        if(str.charAt(i)!=' '){
+          str1=str1+str.charAt(i);
+        }
+      }
+      System.out.println(str1);
+      
+    }
+    public static void main(String[] args) {
+      String str="   mad   am";
+      
+      pal(str);
+  }
+6.
+ public static void main(String[] args) {
+      String str="  mad am  ";
+      str=str.replaceAll(" ","");
+      System.out.println(str);
+  }
+7.
+String s = "  abc  def   ";
+		
+		s = s.trim();
+				
+		System.out.println(s);
+		
+8.
+public static void main(String[] args) {
+      LinkedList<Integer> l1=new LinkedList<>();
+      l1.add(5);
+      l1.add(4);
+      l1.add(2);
+      System.out.println(l1);
+      LinkedList<Integer> l2=new LinkedList<>();
+      l1.iterator().forEachRemaining(element->{
+      if(element%2==0){
+        l2.add(element);
+      }
+      });
+      System.out.println(l2);
+  }
+
+9.
+public static boolean binary(int[] arr,int x){
+      
+      int start=0;
+      int end=arr.length-1;
+      while(start<end){
+        int mid=(start+end)/2;
+        if(x==arr[mid]){
+          return true;
+        }
+        else if(x<arr[mid]){
+          end=mid;
+        }
+        else
+          start=mid;
+      }
+      return false;
+     } 
+    public static void main(String[] args) {
+      
+      int[] arr={3,2,8,1,4,9};    //1,2,3,4,8,9        m=2
+      Arrays.sort(arr);
+      int x=1;
+      System.out.println(binary(arr,x));
+
+10.
+public static boolean binary(int[] arr,int x,int start,int end){
+       int mid=0;
+       if(start>end){
+          return false;
+       }
+       else
+         mid=(start+end)/2;
+         if(x==arr[mid]){
+           return true;
+         }
+         else if(x<arr[mid]){
+           end=mid;
+           return binary(arr,x,start,end);
+         }
+         else{
+           start=mid+1;
+           return binary(arr,x,start,end);
+       }
+       
+}
+        
+    public static void main(String[] args) {
+      
+      int[] arr={3,2,8,1,4,9};    //1,2,3,4,8,9        m=2
+      Arrays.sort(arr);
+      int start=0;
+      int end=arr.length-1;
+      int x=10;
+      System.out.println(binary(arr,x,start,end));
+
+11.
+public static boolean binary(int[] arr,int x,int start,int end){
+      int mid=0;
+      if(start<end){
+        mid=(start+end)/2;
+        if(x==arr[mid]){
+          return true;
+        }
+        else if(x<arr[mid]){
+          end=mid;
+          return binary(arr,x,start,end);
+        }
+        else
+          start=mid+1;
+          return binary(arr,x,start,end);
+      }
+      else
+        return false;
+}
+        
+    public static void main(String[] args) {
+      
+      int[] arr={3,2,8,1,4,9};    //1,2,3,4,8,9        m=2
+      Arrays.sort(arr);
+      int start=0;
+      int end=arr.length-1;
+      int x=10;
+      System.out.println(binary(arr,x,start,end));
+
+12.
+public static void pattern(int n){
+      int i=n;
+      while(n>=0){
+        int k=0;
+        while(k<n-i){
+          System.out.print(" ");
+          k++;
+        }
+        int j=i;
+        while(j>=0){
+          System.out.print("* ");
+          j--;
+        }
+        System.out.println();
+        i--;
+      }
+    
+      
+}
+        
+    public static void main(String[] args) {
+      
+      int n=5;
+      pattern(n);
+
+13.
+public class Main {
+    public static boolean match(int[] arr1,int[] arr2){
+    int m=arr1.length;
+    int n=arr2.length;
+    if(m==n){
+      for(int i=0;i<m;i++){
+        if(arr1[i]!=arr2[i]){
+          return false;
+        }
+      }
+    }
+      return true;
+}
+        
+    public static void main(String[] args) {
+      int[] arr1={1,2,3,4};
+      int[] arr2={1,2,3,4};
+      System.out.println(match(arr1,arr2));
+14.
+ public static void sum(int[] arr){
+      int sum=0;
+      for(int i:arr){
+        sum=sum+i;
+        
+      }
+      System.out.println(sum);
+    
+} 
+        
+    public static void main(String[] args) {
+      int[] arr={1,2,3,4};   
+      sum(arr);
+
+15.
+public static void main(String[] args) {
+     String s1="I love you pavanuu";
+     String s2="";
+     
+     for(int i=0;i<s1.length();i++){
+       boolean b=false;
+       for(int j=0;j<s2.length();j++){
+         if(s1.charAt(i)==s2.charAt(j)){
+           b=true;
+           break;
+         }
+       }
+       if(b){
+         continue;
+       }
+       else
+         s2=s2+s1.charAt(i);
+     }
+     System.out.println(s2);
+     
+16.
+ public static void main(String[] args) {
+     String s1="I love you pavanuu";
+     HashSet<Character> hs=new HashSet<>();
+     for(int i=0;i<s1.length();i++){
+       if(!hs.contains(s1.charAt(i))){
+       hs.add(s1.charAt(i));
+       
+       System.out.print(s1.charAt(i));
+  
+17.encapsulation
+private int id;
+	 private String password;
+	 public void setId(int id) {
+		 this.id=id;
+	 }
+	 public int getId() {
+		 return id;
+	 }
+	 public void setPassword(String pass) {
+		 this.password=pass;
+	 }
+	 public String getPassword() {
+		 return password;
+	 }
+	
+}
+public class PracticeS {
+	
+	public static void main(String[] args) {
+		Human h=new Human();
+//		h.id=1;
+//		h.password="santhi123";
+//		System.out.println(h.id+" "+h.password);
+		h.setPassword("santhi1234");
+		System.out.println(h.getPassword());
+
+18.constructor
+class Human{
+	 int id;
+	 String password;
+	 public Human() {
+		 id=21;
+		 password="santhi";
+	 }
+	 
+}
+public class PracticeS {
+	
+	public static void main(String[] args) {
+		Human h=new Human();
+		System.out.println(h.id+" "+h.password);
+	    
+		 
+	}
+}
+19.design patterns
+20.  count occurrence of characters in a string
+public static void count(String str) {
+		HashMap<Character,Integer> hs=new HashMap<>();
+		for(int i=0;i<str.length();i++) {
+			if(!hs.containsKey(str.charAt(i))) {
+				hs.put(str.charAt(i),1);
+				}
+			else
+			{
+				int count=hs.get(str.charAt(i)); 
+				hs.put(str.charAt(i),count+1);
+				
+			}
+		}
+		System.out.print(hs);
+		
+		
+	}
+	public static void main(String[] args) {
+		
+		String str= "saanthi";    
+		count(str);
+   another way 
+public static void counts(String str) {
+		HashMap<Character,Integer> hm=new HashMap<>();
+		for(char ch:str.toCharArray()) {
+			if(!hm.containsKey(ch)) {
+				hm.put(ch,1);
+			}
+			else
+			{
+				int count=hm.get(ch);
+				hm.put(ch,count+1);
+			}
+		}
+		System.out.println(hm);
+		
+		
+	}
+	public static void main(String[] args) {
+		
+		
+		String str="welcome";
+		counts(str);
+		
+
+20.counting words in string
+public static void counts(String str) {
+		String[] strs=str.split(" ");
+		System.out.println(Arrays.toString(strs));
+		int count=0;
+		for(String s:strs) {
+			count++;
+		}
+		System.out.println(count);
+		
+		
+	}
+	public static void main(String[] args) {
+		
+		String str= "siri loves santhosh";    
+		counts(str);
+		
+	
+	}
+
+21.
+counting words in a hashmap
+public static void counts(String str) {
+    HashMap<String,Integer> hs=new HashMap<>();
+	String[] strs=str.split(" ");
+	
+		for(int i=0;i<strs.length;i++) {
+			if(!hs.containsKey(strs[i])) {
+				hs.put(strs[i],1);
+			}
+			else
+			{
+				int count=hs.get(strs[i]);
+				hs.put(strs[i],count+1);
+			}
+		}
+	System.out.println(hs);
+		
+	}
+	public static void main(String[] args) {
+		
+		String str= "i love india i love ap";    
+		counts(str);
+		
+	
+	}
+    another way
+public static void counts(String str) {
+		HashMap<String,Integer> hm=new HashMap<>();
+		String[] strs=str.split(" ");
+		for(String s:strs) {
+			if(!hm.containsKey(s)) {
+				hm.put(s,1);
+			}
+			else
+			{
+				int count=hm.get(s);
+				hm.put(s,count+1);
+				
+			}
+		}
+		System.out.println(hm);
+		
+		
+	}
+	public static void main(String[] args) {
+		
+		String str= "i love india i love ap i love guntur india india";    
+		counts(str);
+
+22.
+count distinct words in string 
+public static void counts(String str) {
+		HashSet<String> hs=new HashSet<>();
+		int count=0;
+		String[] strs=str.split(" ");
+		for(int i=0;i<strs.length;i++) {
+			if(!hs.contains(strs[i])) {
+				hs.add(strs[i]);
+                                count++;
+			}
+			
+			
+		}
+		System.out.println(count);
+		
+		
+	}
+	public static void main(String[] args) {
+		
+		String str= "i love india i love ap";    
+		counts(str);
+
+23.  element is present in arraylist or not
+public static void find(int n) {
+		List<Integer> l=Arrays.asList(1,2,34);
+		
+			if(l.contains(n)){
+				System.out.println("element present");
+			}
+		
+		System.out.println("element not present");
+	
+		
+	}
+	public static void main(String[] args) {
+		
+		int n=3;
+		find(n);
+	
+	}
+
+24.remove duplicates from arraylist
+public static void find() {
+		List<Integer> l=new ArrayList<>(Arrays.asList(1,3,5,7,1,8));
+		HashSet<Integer> hs=new HashSet<>();
+		for(int num:l) {
+			hs.add(num);
+		}
+		System.out.println(hs);
+		
+		
+	}
+	public static void main(String[] args) {
+		find();
+25. reverse an arraylist
+public static void find() {
+		List<Integer> l=new ArrayList<>(Arrays.asList(1,3,5,7,1,8));
+		for(int i=l.size()-1;i>=0;i--) {
+			System.out.println(l.get(i));
+		}
+		
+		
+		
+	}
+	public static void main(String[] args) {
+		find();
+
+26. sorting arraylist without using sort method
+lic static void find() {
+		List<Integer> l=new ArrayList<>(Arrays.asList(1,3,5,7,1,8));
+		for(int i=0;i<l.size();i++) {
+			for(int j=0;j<l.size()-i-1;j++) {
+				if(l.get(j)>l.get(j+1)) {
+					
+					int temp=l.get(j);
+					l.set(j,l.get(j+1));
+					l.set(j+1,temp);
+					
+				}
+			}
+			
+		}
+		System.out.println(l);
+	}
+27.to remove special characters in a string
+public static void find() {
+		List<String> l=new ArrayList<>(Arrays.asList("abc@123","san#234"));
+		String regex="[^a-zA-Z0-9]";
+		for(int i=0;i<l.size();i++) {
+			String s1=l.get(i);
+			String s2=s1.replaceAll(regex,"");
+			System.out.println(s2);
+		}
+		
+		
+	}
+
+28.to print duplicates from list
+List<Integer> l=new ArrayList<>(Arrays.asList(3,4,6,8,3,4));
+		HashSet<Integer> hs=new HashSet<>();
+		for(int i:l) {
+			if(!hs.contains(i)){
+				hs.add(i);
+			}
+			else
+				System.out.println(i);
+		}
+		
+		
+	}	
+29.distinct characters printing
+public static void find(String str) {
+		HashSet<Character> hs=new HashSet<Character>();
+		char[] ch=str.toCharArray();
+		for(char c:ch) {
+			if(!hs.contains(c)) {
+				hs.add(c);
+			}
+			else
+				continue;
+		}
+		System.out.println(hs);
+		
+	}	
+	
+	public static void main(String[] args) {
+		String str="iloveyou";
+		find(str);
+30.how to find duplicate elements in a string
+public static void find(String str) {
+		HashSet<Character> hs=new HashSet<Character>();
+		char[] ch=str.toCharArray();
+		for(char c:ch) {
+			if(!hs.contains(c)) {
+				hs.add(c);
+			}
+			else
+				System.out.println(c);
+		}
+		
+		
+	}	
+
+31.max length word in a string
+
+public static void find(String str) {
+		String[] strs=str.split(" ");
+	    String max="";
+		for(String s:strs) {
+			if(s.length()>max.length()) {
+				max=s;
+			}
+	}
+		System.out.println(max);
+	}
+	public static void main(String[] args) {
+		String str="i love you annnayya";
+		find(str);
+32.swapping without temp
+s1 = s1 + s2;       
+        
+        s2 = s1.substring(0, s1.length()-s2.length());   
+         
+        s1 = s1.substring(s2.length());
+		
+		System.out.println(s1);
+33.print repeated and non repeated characters in a hash map
+public static void find(String s1) {
+		char[] ch=s1.toCharArray();
+		HashMap<Character,Integer> hm=new HashMap<>();
+		for(char c:ch) {
+			if(!hm.containsKey(c)) {
+				hm.put(c,1);
+				System.out.print(c);
+			}
+			else {
+				int count=hm.get(c);
+				hm.put(c, count+1);
+				//System.out.println(c);
+			}
+		}
+		System.out.println(hm);
+		
+34.remove all vowels from string
+public static void find(String s1) {
+		String regex="[aeiouAEIOU]";
+		String s2="";
+		s2=s1.replaceAll(regex,"");
+		System.out.println(s2);
+		
+				
+	}
+	public static void main(String[] args) {
+		String s1="lovee";
+		
+		find(s1);
+
+
+
+35.find unique character in a string
+public class B{
+	public static void main(String[] args) {
+	    String str="santhiii";
+		HashMap<Character,Integer> hm=new HashMap<>();
+		for(int i=0;i<str.length();i++) {
+			
+			if(!hm.containsKey(str.charAt(i))) {
+				hm.put(str.charAt(i),1);
+			}
+			else
+			{
+				int c=hm.get(str.charAt(i));
+				hm.put(str.charAt(i),c+1);
+		}	
+			if(hm.get(str.charAt(i))==1) {
+				System.out.println(str.charAt(i));
+				break;
+			}
+		}
+		
+		
+
+}
+}
+	
+36.find occurrences of characters in a string
+		1)String str="santhii";
+		Map<Character,Long> m=str.chars().mapToObj(c->(char)c)
+				.collect(Collectors.groupingBy(Function.identity(),Collectors.counting()));
+		m.forEach((a,b)->System.out.println(a+"="+b));
+
+		2)public class B{
+	public static void main(String[] args) {
+	    String str="santhiii";
+		HashMap<Character,Integer> hm=new HashMap<>();
+		for(int i=0;i<str.length();i++) {
+			
+			if(!hm.containsKey(str.charAt(i))) {
+				hm.put(str.charAt(i),1);
+			}
+			else
+			{
+				int c=hm.get(str.charAt(i));
+				hm.put(str.charAt(i),c+1);
+		}
+               }
+              System.out.println(hm)}};	
+
+37. //check 2 strings anagrams
+        String str1="santhi";
+        String str2="ihtnaf";
+        char[] ch1=str1.toCharArray();
+        char[] ch2=str2.toCharArray();
+        Arrays.sort(ch1);
+        Arrays.sort(ch2);
+        if(Arrays.equals(ch1,ch2)) {
+        		System.out.println("anagrams");
+        	}
+        	else
+        		System.out.println("not");
+        }
+     java 8
+String str1="santhi";
+        String str2="ihtnaf";
+        char[] ch1=str1.toCharArray();
+        char[] ch2=str2.toCharArray();
+        Arrays.sort(ch1);
+        Arrays.sort(ch2);
+        if(Arrays.equals(ch1,ch2)) {
+        		System.out.println("anagrams");
+        	}
+        	else
+        		System.out.println("not");
+       }
+
+
+String s1="santhi";
+        String s2="sanhit";
+        s1=Stream.of(s1.split("")).map(String::toUpperCase).sorted().collect(Collectors.joining());
+		
+		s2=Stream.of(s2.split("")).map(String::toUpperCase).sorted().collect(Collectors.joining());
+		if(s1.equals(s2)) {
+			System.out.println("anagrams");
+		}
+		else
+			System.out.println("not");
+
+38.sum of digits of a number
+int n=123;
+        System.out.println(Stream.of(String.valueOf(n).split("")).mapToInt(Integer::parseInt).reduce((ax,bx)->ax+bx).getAsInt());
+	
+	
+39.//print only one time occrrued number
+public static void main(String[] args) {
+		int[] nums= {2,2,4,1,1,6,6};
+		
+		Map<Integer,Integer> hm=new HashMap<>();
+		for(int i=0;i<nums.length;i++) {
+			if(!hm.containsKey(nums[i])) {
+				hm.put(nums[i],1);
+			}
+			else {
+				int count=hm.get(nums[i]);
+				hm.put(nums[i],count+1);
+				
+			}
+			
+		}
+		Set<Integer> keys=hm.keySet();
+		for(Integer key:keys) {
+			int v=hm.get(key);
+			if(v==1) {
+				System.out.println(key);
+			}
+		}
+        
+40.//String reverse
+    		String str="santhi";
+    	    char[] charArray = str.toCharArray();
+    	    IntStream.range(0,charArray.length).mapToObj(c->charArray[charArray.length-1-c])
+    	    .forEach(x->System.out.println(x));
+41.//filter even and odd numbers
+public static void main(String[] args) {
+    		List<Integer> list=Arrays.asList(2,5,6,7,10);
+    		System.out.println(list.stream()
+    				.collect(Collectors.partitioningBy(i->i%2==0)));
+    		
+    		
+    		
+    		
+    	}
+42.//first non repeated character in a string
+public static void main(String[] args) {
+    		String str="santhiiis";
+    		HashMap<Character,Integer> hm=new HashMap<>();
+    		for(int i=0;i<str.length();i++) {
+    			if(!hm.containsKey(str.charAt(i))) {
+    				hm.put(str.charAt(i),1);
+    				
+    				
+    			}
+    			else {
+    				int count=hm.get(str.charAt(i));
+    				hm.put(str.charAt(i),count+1);
+    				
+    			}
+    		}
+   		char firstNonRepeat=' ';
+   		for(int i=0;i<str.length();i++) {
+   			char ch=str.charAt(i);
+   			if(hm.get(ch)==1) {
+   				firstNonRepeat=ch;
+   				break;
+   			}
+   		}
+   		System.out.println(firstNonRepeat);
+43.list in reverse order
+public static void main(String[] args) {
+    		List<Integer> list=Arrays.asList(4,3,5,2);
+    		//Collections.reverse(list);
+    		//System.out.println(list);
+    		//method2
+    		IntStream.range(0,list.size())
+    		.mapToObj(i->list.get(list.size()-1-i))
+    		.forEach(x->System.out.println(x));
+44.//merge two unsorted arrays 
+int[] arr1= {4,3,5,2};
+    		int[] arr2={90,20,60,50,50};
+    		IntStream.concat(Arrays.stream(arr1),Arrays.stream(arr2))
+    		.sorted().forEach(x->System.out.println(x));
+45.//sorting based on string lengths
+List<String> list=Arrays.asList("san","an","sant");
+    		list.stream().sorted(Comparator.comparing(String::length))
+    		.forEach(x->System.out.println(x));
+    	
+46.//sum and average of an array elements
+int[] arr= {1,2,3,4};
+    		Arrays.stream(arr).sum();
+    		Arrays.stream(arr).average().getAsDouble();
+
+47.//palindrome number
+int n=121;
+    		String s=Integer.toString(n);
+    		boolean b= IntStream.range(0,s.length()/2).noneMatch(x->s.charAt(x)!=s.charAt(s.length()-1-x));
+    		System.out.println(b);
+
+48.//print last element in array
+int[] arr= {1,2,3,4};
+    		int i=Arrays.stream(arr).skip(arr.length-1).findFirst().getAsInt();
+    		System.out.println(i);
+    		\
+49.//count occurrence of numbers in an array
+Stream.of(1,2,1,3,4).collect(Collectors.groupingBy(Function.identity(),Collectors.counting()))
+    		.forEach((x,y)->System.out.println(x+"="+y));
+
+50.//anagrams
+String s1="santhi";
+    		String s2="tinshp";
+    		String s3=s1.chars().mapToObj(c->(char)c).sorted().toString();
+    		String s4=s2.chars().mapToObj(c->(char)c).sorted().toString();
+    		boolean b=IntStream.range(0,s3.length()).allMatch(x->s3.charAt(x)==s4.charAt(x));
+    		System.out.println(b);
+
+   or
+String s1="santhi";
+    		String s2="pavan";
+    		String s3=Stream.of(s1.split("")).map(x->x.toUpperCase()).collect(Collectors.joining());
+    		String s4=Stream.of(s2.split("")).map(x->x.toUpperCase()).collect(Collectors.joining());
+    		if(s3.equals(s4)) {
+    			System.out.println("anagrams");
+    		}
+    		else
+    			System.out.println("not");
+
+
+51.//sum of digits
+int n=123;
+    		String s1=Integer.toString(n);
+    		int i=Arrays.stream(s1.split("")).map(a->Integer.parseInt(a)).reduce((a,b)->a+b).get();
+    		System.out.println(i);
+
+     	  
+
+52.//common elements
+ int[] arr1= {1,2,3,4,5};
+    	    int[] arr2= {1,2,7,8,9};
+    	    HashSet<Integer> hs=new HashSet<>();
+    	    for(int i:arr1) {
+    	    	hs.add(i);
+    	    }
+    	    Arrays.stream(arr2).filter(x->hs.contains(x))
+    	    .forEach(x->System.out.println(x));
+
+53.//start with number
+List<String> list=Arrays.asList("san","1ge","3ih");
+  		list.stream().filter(x->Character.isDigit(x.charAt(0))).forEach(x->System.out.println(x));
+
+54.//reverse every word in string
+String str="hello world hi";
+    	    System.out.println(Arrays.stream(str.split(" ")).map(x->new StringBuffer(x).reverse())
+    	    .collect(Collectors.joining(" ")));
+    		
+55.//print duplicate elements 
+public static void main(String[] args) {
+    	    List<Integer> list=Arrays.asList(12,24,26,98,24,28,26);
+    	    Map<Integer,Long>hm=list.stream().collect(Collectors.groupingBy(Function.identity(),Collectors.counting()));
+    	    for(int key:hm.keySet()) {
+    	    	if(hm.get(key)>1) {
+    	    		System.out.println(key);
+    	    	}
+    	    	
+    	    }
+
+          or
+List<Integer> list=Arrays.asList(1,2,3,4,2,7,7);
+		list.stream().collect(Collectors.groupingBy(Function.identity(),Collectors.counting()))
+		.entrySet().stream().filter(entry->entry.getValue()>1)
+		.map(entry->entry.getKey()).forEach(System.out::println);
+   	    
+
+56.//first non repeated character
+String s="ellisanthi";
+		char ch=s.chars().mapToObj(c->(char)c).collect(Collectors.groupingBy(Function.identity(),LinkedHashMap::new,Collectors.counting()))
+        .entrySet().stream()
+        .filter(entry->entry.getValue()==1)
+        .map(entry->entry.getKey()).findFirst().get();
+		System.out.println(ch);		
+	
+
+57///first repeated character
+String s="ellisanthi";
+		char ch=s.chars().mapToObj(c->(char)c).collect(Collectors.groupingBy(Function.identity(),LinkedHashMap::new,Collectors.counting()))
+        .entrySet().stream()
+        .filter(entry->entry.getValue()>1)
+        .map(entry->entry.getKey()).findFirst().get();
+		System.out.println(ch);		
+	
+58.//find unique characters
+String s="ellisanthi";
+        s.chars().mapToObj(c->(char)c).collect(Collectors.groupingBy(Function.identity(),LinkedHashMap::new,Collectors.counting()))
+        .entrySet().stream()
+        .filter(entry->entry.getValue()==1)
+        .map(entry->entry.getKey()).forEach(x->System.out.println(x));
+59.////find repeated characters in a string
+String s="ellisanthi";
+		char ch=s.chars().mapToObj(c->(char)c).collect(Collectors.groupingBy(Function.identity(),LinkedHashMap::new,Collectors.counting()))
+        .entrySet().stream()
+        .filter(entry->entry.getValue()>1)
+        .map(entry->entry.getKey()).forEach(x->System.out.println(x));	
+
+
+    or
+  String s="ellisanthi";
+		Arrays.stream(s.split("")).collect(Collectors.groupingBy(Function.identity(),LinkedHashMap::new,Collectors.counting()))
+        .entrySet().stream()
+        .filter(entry->entry.getValue()>1)
+        .map(entry->entry.getKey()).forEach(System.out::println);
+60.
+//concatenation of two streams
+Stream.concat(Stream.of(1,2,3), Stream.of(4,5,6)).collect(Collectors.toList())
+		.forEach(System.out::println);
+
+61.
+//find the length of the each string present in a list of strings
+List<String> strs=Arrays.asList("san","hi","hellof","santhi");
+		IntStream.range(0,strs.size()).mapToObj(x->strs.get(x))
+		.map(String::length).forEach(System.out::println);
+
+62.//descending order based on string lengths
+List<String> strs=Arrays.asList("san","hi","hellof","santhi");
+		strs.stream().sorted(Comparator.comparing(String::length).reversed())
+		.forEach(System.out::println);
+
+63.//strings whose length is greater than 5
+List<String> list=Arrays.asList("san","an","santhi");
+		list.stream().sorted(Comparator.comparing(String::length)).filter(x->x.length()>5)
+		.forEach(System.out::println);
+        without sorting we can directly do that
+List<String> list=Arrays.asList("san","an","santhi");
+		list.stream().filter(x->x.length()>5)
+		.forEach(System.out::println);
+
+64.//sum average min max count
+
+List<Integer> list=Arrays.asList(2, 3, 5, 7, 11, 13, 17, 19, 23, 29); 
+//		System.out.println(list.stream().count());
+		//System.out.println(list.stream().min((a, b) -> Integer.compare(a, b)).orElse(0));
+		//System.out.println(list.stream().max((a, b) -> Integer.compare(a, b)).orElse(0));
+		System.out.println(list.stream().reduce((a, b) -> a + b).orElse(0));
+		//System.out.println(list.stream().mapToInt(Integer::intValue).average().orElse(0));
+      
+65.//grouping same length strings
+List<String> s=Arrays.asList("san","sa","santhi","jaggua");
+	    System.out.println(s.stream().collect(Collectors.groupingBy(String::length)));
+
+output:{2=[sa], 3=[san], 6=[santhi, jaggua]}
+
+66.//most frequent character in a string
+String s="santhiiii";
+		s.chars().mapToObj(c->(char)c).collect(Collectors.groupingBy(Function.identity(),Collectors.counting()))
+		.entrySet().stream().filter(entry->entry.getValue()>1)
+        .max(Map.Entry.comparingByValue()).orElseThrow().getKey();
+			
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

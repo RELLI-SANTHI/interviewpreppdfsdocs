@@ -1,0 +1,183 @@
+Creating a git repository in local and connecting with remote:
+	1. Go to the project directory
+	2. git init
+	3. git add .
+	4. git commit -m "initial commit"
+	5. Create a new repository in remote(GitHub, GitLab, bitBucket).
+	5. git remote add origin {remote repo URL}==> To connect local git repo to remote git repo
+
+*****************************************************************************************************************************************************
+Cloning a repository steps:
+	1. Go to the directory where u want to setup your local repository
+	2. git clone {URL} ======> Command, we can get URL from remote repository.
+
+*****************************************************************************************************************************************************
+Merging branch A on to branch B steps:
+	1.git checkout {branch B name}
+	2.git merge {branch A name}
+	
+	> git merge --abort ====> To abort a merge
+
+*****************************************************************************************************************************************************
+Rebase branch A(feature branch) with branch B(main branch) steps:
+	1. git checkout {branch A name}==========> checkout the feature branch
+	2. git fetch origin======================> get latest changes 
+	3. git rebase origin/{branch B name}======> rebase
+	4. If any conflicts - resolve it=============> solve conflicts first and continue rebase
+	5. git add <conflicted_file> ==============> add changes to staging
+	6. git rebase --continue, git rebase --skip=================> continue with rebasing
+	7. git push origin {branch A name} --force ==> focefully push the changes to remote (remember : don't pull and push, only push --force)
+
+*****************************************************************************************************************************************************
+Cherry-pick a commit:
+	1. git checkout {your branch name}=======> go to your working branch
+	2. git fetch origin
+	3. :git cherry-pick {commit-id}===========> this will bring the changes into your branch and and create a new commit with same commit-message but new commit-id
+		:git cherry-pick {commit-id} -n =========> this will bring the changes from that particular commit  into your branch and add them to staging area (won't commit directly)
+		
+*****************************************************************************************************************************************************
+Stash in git:
+	> git stash =========================================> stash the changes and make working directory clean
+	> git stash list ====================================> To see all the list of stashed changes
+	> git stash show ====================================> To show a detail view of stash
+	> git stash apply {stash name} ======================> To apply particular stash into working dir
+	> git stash apply ===================================> To apply latest stsh into working dir
+	> git stach pop =====================================> To get back stash changes into working directory
+	> git stash clear ===================================> To clear all the stashes
+
+*****************************************************************************************************************************************************
+Reset in git
+Note: git reset command is destructive in nature and will loose data, be careful when using it
+	> git reset --mixed {commit-id} =====================> It will reset our branch with specified commit id. 
+															The commit changes from the commits after the specified commit will be moved to working directory.
+	> git reset --soft {commit-id}  =====================> It will reset our branch with specified commit id. 
+															The commit changes from the commits after the specified commit will be moved to staging area.
+	> git reset --hard {commit-id}  =====================> It will reset our branch with specified commit id. 
+															The commit changes from the commits after the specified commit will be moved to bin(lost).
+reset in git:(alternative)
+Note: git reset command is destructive in nature and will loose data, be careful when using it
+	> git reset {commit id} --hard ======================> Reset the repo to specified commmit and copy the files from specified commit to working dir and index 
+	> git reset {commit id} --mixed =====================> Reset the repo to specified commmit and copy the files from specified commit to only index
+	(or) git reset {commit id} 
+	> git reset {commit id} --soft ======================> Reset the repo to specified commmit and it won't change working dir or index area.
+	
+	> git reset HEAD --mixed ============================> Used to unstage changes.
+	or git reset HEAD 
+	> git reset HEAD --hard =============================> Used to remove all the changes and replace working dir and index with head commit.
+*****************************************************************************************************************************************************
+Tags in git:
+	>>with tags we can give labels and message to a commit
+		> git tag {tag_label} -a -m "message" ===========> It will create a tag on present commit. -a is anotated tag
+		> git tag =======================================> To see list of tags in the project
+		> git checkout {tag_name} =======================> It will checkout to that commit which have that tag name. 
+
+*****************************************************************************************************************************************************
+diff in git:
+	> git diff {commit id1} {commit id2} =================> To see difference between 2 specific commits. Note: first 5 charaters of commit id is enough.	
+	> git diff ===========================================> To see changes that are not staged.
+	> git diff --staged ==================================> To see changes which are in statging area with the previous snapshot
+	  got diff --cached ==================================> To see changes which are in statging area with the previous snapshot
+	> git diff --staged --no-renames =====================> To see changes which are in staging area, now git identifies files by names of files.
+	> git diff {branch1} {branch2} =======================> To see difference between 2 branches(comparing 2 branches)
+		
+*****************************************************************************************************************************************************
+git config:
+	> git config --local user.name "komal" ===============> Local (repository
+	> git config --global user.name "komal" ==============> Global (user directory)
+	> git config --system user.name "komal" ==============> System (git installation)
+	> git config --list ---show-origin ===================> Show all config values and the file where they are defined
+	> git config user.name ===============================> Show the current user.name config value
+	> git congif --global --unset user.name ==============> Remove specific config from a specifc level of config
+	> git config --global --edit =========================> Edit a specific level of config directly
+	> git config --global --remove-section user ==========> Remove a section of config from a specifc level of config
+	> git config --global core.editor "name_of_editor"====> To set default code editor(for VsCode name is code)
+	> git config --global alias.st status ================> to set alias name to a command.(here 'st' is alias for 'status'. so, now we use "git st" instead of "git status")
+	
+*****************************************************************************************************************************************************
+tools in git:
+	> git difftool =======================================> To open a diff in default editor(it will open vs code if it is default core.editor)
+	> git mergetool ======================================> We can open this when we have merge conflicts(opens in a default core.editor)
+
+*****************************************************************************************************************************************************
+bisect in git:
+	 > git bisect start ===================================> Start the bisect process
+	 > git bisect good {commmit_id} =======================> Specify good commit id(where the code is working properly)
+	 > git bisect bad {commit_id} =========================> Specify good commit id(where the code is working properly)
+	 > git bisect good ====================================> Indicate that the commit is good
+	 > git bisect bad =====================================> Indicate that the commit is bad
+	 > git  bisect run npm test ===========================> Automatically evaluates commits
+	 > git bisect reset ===================================> Ending git bisect
+
+*****************************************************************************************************************************************************
+Important commads:
+	> git status==========================================> To check status of current branch
+	> git status -s || git status --short ================> To check status of current branch in compact way
+
+	> git branch==========================================> To get list of branches
+	> git branch -m {old_branch_name} {new_branch_name}===> To change name of a branch
+	> git branch -m {new_branch_name} ====================> To change name of current branch
+	> git branch -d {branch_name}=========================> To delete branch, give error message if unmerged commits(will loose that work)
+	> git branch -D {branch_name}=========================> Force delete. Warn: will loose data if you have unmerged commits.
+	> git checkout {branchName}===========================> To check out to branch
+	> git checkout -b {new branch name}===================> To create a new branch and checkout to it.
+	> git checkout {commit id}============================> To checkout to specific commit(go back in time)
+	________________________________________________________________________________________________________________________________________________________
+
+	> git add . ==========================================> To add all changes to staging area
+	> git commit -m "message"=============================> To commint staging area files to commit with commit message
+	> git commit -a -m "message"==========================> To commit all the changes in working directory with a commit message(by skipping git add command)
+	________________________________________________________________________________________________________________________________________________________
+
+	> git push============================================> To push changes to remote branch
+	> git push origin {branch name}=======================> To push changes (commits) to remote branch
+	> git pull============================================> To pull latest changes from remote branch
+	> git pull origin {branch name}=======================> To pull latest changes from remote branch
+	________________________________________________________________________________________________________________________________________________________
+
+	> git merge {branchName}==============================> To merge specific branch to current branch
+	________________________________________________________________________________________________________________________________________________________
+
+	> git log=============================================> To see commits (details of commits)
+	> git log --oneline===================================> To see all commits each in one oneline(summary of commits)
+	> git log -{no. of logs}==============================> To show limited no. of logs that you mentioned.
+	> git log --stat======================================> To show detail view of logs with file changes.
+	> git log --patch=====================================> Much more detail view of logs with diff.
+	________________________________________________________________________________________________________________________________________________________
+
+	> git diff {commit id1} {commit id2} =================> To see difference between 2 specific commits. Note: first 5 charaters of commit id is enough.
+	> git diff ===========================================> To see changes that are not staged.
+	> git diff --staged ==================================> To see changes which are in statging area with the previous snapshot
+	> git diff --staged --no-renames =====================> To see changes which are in staging area, now git identifies files by names of files.
+	________________________________________________________________________________________________________________________________________________________
+
+	> git remote add origin {remote repo URL}=============> To connect local git repo to remote git repo
+	________________________________________________________________________________________________________________________________________________________
+
+	> git rm {file path or name}==========================> To tell git remove this file (git will give warning if this file is not in repo but still want to delete?).
+	> git rm --cached {file path}=========================> To remove it from staging.
+	________________________________________________________________________________________________________________________________________________________
+
+	> git log --graph --decorate --oneline ===============> To see graphical and compact view of commits
+	> git show {commit_id} ===============================> To show detailed view of a commit
+	> git show {branch_name} =============================> To Show detailed view of a commit that specified branch is pointing
+	> git show HEAD ======================================> To show detailed view of a commit that head is pointing
+	> git show HEAD^ =====================================> To show detailed view of the parent commit of the commit that head is pointing
+	> git show HEAD^^=====================================> To show detailed view of the parent of parent commit of the commit that head is pointing
+	> git show HEAD~2 ====================================> Go to head commit and go to 2nd commit behind and show its detailed view.
+	________________________________________________________________________________________________________________________________________________________
+	
+	> git commit --amend =================================> To change current commit (it will create a new commit)	
+	> git rebase --interactive {remote_branch_name or commit_id} ==> TO rewrite the histroy from a particular point.
+	  git rebase -i {remote_branch_name or commit_id}
+	  ________________________________________________________________________________________________________________________________________________________
+	  
+	> git reflog {any reference} =========================> It will show all the reference movement.(changing pointer etc..)
+	  gti reflog HEAD 
+	  ________________________________________________________________________________________________________________________________________________________
+
+	> git revert {commit_id} =============================> It will revert the changes in a particular commit and create a new commit.
+															*Be careful while reverting a merge.*
+*****************************************************************************************************************************************************
+When doing merge or rebase in terminal it will show a screen to enter commit message for merge or rebase
+	> Then press "i" to enter interactive mode and enter commit message.
+	> Then hit "esc" key followed by ":wq" and hit "enter" key(w will save our changes and q will quit) 

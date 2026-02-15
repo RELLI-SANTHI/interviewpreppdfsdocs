@@ -1,0 +1,512 @@
+----------------------------------Java Coding Questions---------------------------------------------
+
+1) print helloworld 10 times.
+    o/p=  Hello world 1
+          Hello World 2 ....  
+          Hello World 10
+
+code:
+IntStream.range(0,11).forEach(x->System.out.println("hello world "+x));
+
+2) print the 3rd highest from array.
+code:
+int[] arr= {1,2,3,8,5,6};
+System.out.println(Arrays.stream(arr).mapToObj(x->(Integer) x).sorted(Comparator.reverseOrder()).skip(2).findFirst().get());        //5
+
+3) reverse a given string. i/p="Capgemini"
+code:
+String str="Capgemini";
+ IntStream.range(0,str.length()).mapToObj(x->str.charAt(str.length()-1-x)).forEach(System.out::print);
+    	
+//output:inimegpaC
+
+4) write a code to find missing number in Integer List
+    Test cases :
+       a) 1,2,3,4,5,7,8,9,10
+          int[] arr= {1,2,3,4,6,7,8,9};
+    	int n=9;
+    	int expected_sum=n*(n+1)/2;
+    	int actual_sum=Arrays.stream(arr).sum();
+    	System.out.println(expected_sum-actual_sum);
+       b)2,4,6,10,12,14,16,18,20
+        int[] arr= {2,4,6,10,12,14,16,18,20};
+    	int n=10;
+    	int expected_sum=n*(n+1);
+    	int actual_sum=Arrays.stream(arr).sum();
+    	System.out.println(expected_sum-actual_sum);
+        
+       c)1,3,5,9,11,13,15,17
+        int[] arr= {1,3,5,9,11,13,15,17};
+    	int n=9;
+    	int expected_sum=n*n;
+    	int actual_sum=Arrays.stream(arr).sum();
+    	System.out.println(expected_sum-actual_sum);
+       
+
+5) Write a program to get the occurrence of a specific letter in a given String.
+   i/p="Hello"
+   i/p=l
+   o/p=2 
+  String str="Hello";
+    	char ch='l';
+    	int count=0;
+    	for(int i=0;i<str.length();i++) {
+    		if(str.charAt(i)==ch) {
+    			count=count+1;
+    		}
+    	}
+    	System.out.println(ch + " is occurring "+ count +" times ");
+
+     OR
+
+  String str="Hello";
+    	char ch='l';
+    	System.out.println(str.chars().mapToObj(c->(char)c).filter(c->c==ch).count());
+       	
+6) Write a java program for palindrome in normal way as well as using Command line arguments.
+  i/p="MADAM"
+  o/p MADAM is a Pallendrome
+ String str="MADAM";
+    	boolean b=IntStream.range(0,str.length()/2).allMatch(x->str.charAt(x)==str.charAt(str.length()-1-x));
+    	System.out.println(b);
+
+7) Write a program to sort a given list of intergers in ascending order
+  i/p list={2,4,0,1,56,23,4}
+  o/p list={0,1,2,4,4,23,56}
+        int[] arr={2,4,0,1,56,23,4};
+    	Arrays.stream(arr).sorted().forEach(System.out::println);
+     for arrays there is only sorted ()
+
+     for list
+    	List<Integer>list=Arrays.asList(2,4,0,1,56,23,4);
+    	list.stream().sorted().forEach(System.out::println);
+     for lists    sorted() ,sorted(Comparator<>)
+    	
+8) Write a program to check a given number is prime or not 
+    i/p n=34
+int num=34;
+    	long c=IntStream.range(1,num+1).filter(x->num%x==0).count();
+    	if(c==2) {
+    		System.out.println("prime number");
+    	}
+    	else
+    	{
+    		System.out.println("not prime");
+    	}
+
+9) write a program to a sort a Array of String in ascending oreder alphabetially
+   i/p String s=["Capgemini","Accenture","TCS","EPAM"]
+   o/p =[Accenture,Capgemini,EPAM,TCS]
+code:
+
+String[] s={"Capgemini","Accenture","TCS","EPAM"};
+    	Arrays.stream(s).sorted().forEach(x->System.out.print(x+" "));
+
+10) Write a program to check a given number is even or odd
+    i/p n=34
+    o/p = 34 is even number 
+   code:
+
+   int n=34;
+    	Predicate<Integer> val=num->num%2==0;
+    	System.out.println(val.test(n));
+
+11) write a program for fibonacci series;
+        int pt=0;
+    	int ct=1;
+    	System.out.println(pt);
+    	System.out.println(ct);
+    	for(int i=0;i<5;i++) {
+    		int nt=pt+ct;
+    		pt=ct; 
+    		ct=nt;
+    		System.out.println(nt);
+    		
+    	}
+
+12) write a program to return 2nd largest number from given array
+   i/p=[2,3,5,6,1,0]
+   o/p=6
+int[] arr= {1,2,6,4,5};
+        System.out.println(Arrays.stream(arr).mapToObj(i->(Integer)i).sorted(Comparator.reverseOrder())
+    	.skip(1).findFirst().get());
+    	
+13) Write a program to implement the defalut method in a Fuctional interface and override it.
+
+   @FunctionalInterface
+interface fun{
+	void show();
+	default public void defaultmethod() {
+		System.out.println("it is default");
+	}
+	
+}
+class A implements fun{
+
+	@Override
+	public void show() {
+		System.out.println("in show");
+		
+	}
+	@Override
+	public void defaultmethod() {
+		System.out.println("it is default1");
+	}
+	
+}
+
+14)write a program to Count the number of alphabets in a given sentence
+    i/p="Capgemini"
+    o/p = {C-1,a-1,p-1,g-1,e-1,m-1,i-2,n-1}
+        String str="Capgemini";
+    	
+        System.out.println(Arrays.stream(str.split(" ")).
+    	collect(Collectors.groupingBy(Function.identity(),Collectors.counting())));
+    	
+
+15)Write a program to store the List of prime numbers in a arrayList and print it.
+        List<Integer>list=Arrays.asList(2,6,3,5,9);
+    	
+    	for(int i:list) {
+    	    int count=0;
+    		for(int j=1;j<=i;j++) {
+    			if(i%j==0) {
+    				count=count+1;
+    				
+    			}
+    		}
+    		if(count==2) {
+    			System.out.println(i);
+    			
+    		}
+    	}
+16)Write a program to create POJO class of Product (Product Id, ProductName) and Store all values in any collection and Sort that values by ProductName in ascending order
+import java.util.Arrays;
+import java.util.List;
+
+class Product {
+	private int id;
+	private String name;
+	public Product(int id,String name) {
+		this.id=id;
+		this.name=name;
+	}
+	public String getName() {
+		return this.name;
+	}
+
+}
+public class P{
+	public static void main(String[] args) {
+		Product p1=new Product(1,"laptop");
+		Product p2=new Product(2,"mobile");
+		List<Product> list=Arrays.asList(p1,p2);
+		list.stream().map(x->x.getName()).sorted().forEach(System.out::println);
+	}
+}
+
+
+17)write a program To count number of words in a given sentence.
+ i/p "Hello world"
+ o/p = 2 words 
+        String str="hello world";
+    	System.out.println(Arrays.stream(str.split(" ")).count()); 
+
+18)Write a program to Reverse a string="Capgemini Training"
+String str="Capgemini Training";
+    	IntStream.range(0,str.length()).mapToObj(x->str.charAt(str.length()-1-x)).forEach(System.out::print);
+    	
+    	
+19)Write a program count Each vowel frequency in a String(String="capgemini training")
+String str="capgemini training";
+    	HashSet<Character> vowels=new HashSet<>(Arrays.asList('a','e','i','o','u'));
+     System.out.println(str.chars().mapToObj(c->(char)c).filter(vowels::contains).collect(Collectors.groupingBy(Function.identity(),Collectors.counting())));
+    	   
+20)Create a class having Fields id,name ,salary and sort it based on id and name using comparator and comparable 
+
+//class Human implements Comparable<Human>{
+//	private int id;
+//	private String name;
+//	private int age;
+//	public Human(int id,String name,int age) {
+//		this.id=id;
+//		this.name=name;
+//		this.age=age;
+//	}
+//	@Override
+//	public int compareTo(Human obj) {
+//		
+//		return Integer.compare(this.age,obj.age);
+//	}
+//	@Override
+//    public String toString() {
+//        return name + " (" + age + ")";
+//    }
+//	
+//}
+//public class P{
+//	public static void main(String[] args) {
+//		Human h1=new Human(1,"santhi",23);
+//		Human h2=new Human(2,"sravs",22);
+//		List<Human> list=Arrays.asList(h1,h2);
+//		Collections.sort(list);
+//		System.out.println(list);
+//		
+//		
+//		
+//		
+//	}
+//}
+//
+
+class Human{
+	int id;
+	String name;
+	int age;
+	public Human(int id,String name,int age) {
+		this.id=id;
+		this.name=name;
+		this.age=age;
+	}
+	
+	@Override
+    public String toString() {
+        return name + " (" + age + ")";
+    }
+	
+}
+class PersonAgeComparator implements Comparator<Human> {
+
+	@Override
+	public int compare(Human o1, Human o2) {
+		
+		return o1.age>o2.age?1:-1;
+	} 
+}
+class PersonnameComparator implements Comparator<Human> {
+
+	@Override
+	public int compare(Human o1, Human o2) {
+		
+		return o1.name.compareTo(o2.name);
+	} 
+}
+
+public class P{
+	public static void main(String[] args) {
+		Human h1=new Human(1,"santhi",23);
+		Human h2=new Human(2,"sravs",22);
+		List<Human> list=Arrays.asList(h1,h2);
+		Collections.sort(list,new PersonAgeComparator());
+		System.out.println(list);
+	}
+	
+}
+
+21) Given a string sentence, count the number of words in it and display count. The words are separated by the following characters: space (‘ ‘) or new line (‘\n’) or tab (‘\t’) or a combination of these.
+22) write program to check whether a number is palindrome or not and
+   1) n=101
+   2) n=22022
+int n=122;
+    	String str=Integer.toString(n);
+    	boolean b=IntStream.range(0,str.length()/2).allMatch(x->str.charAt(x)==str.charAt(str.length()-1-x));
+    	System.out.println(b);
+
+23)what is this keyword and super keyword 
+24)what is springboot and springframework
+25)what is polymorphism and give the example 
+26)what is Exception handling and give example 
+27)Reverse a String called “Capgemini Training” Count the number of Vowels in it
+        String str="Capgemini Training";
+    	Set<Character> vowels=new HashSet<>(Arrays.asList('a','e','i','o','u'));
+    	System.out.println(str.chars().mapToObj(c->(char)c).filter(vowels::contains).count());
+    
+28) what is Dependency Injection? in spring 
+29) Tell me the Difference between List and Set
+30).Design a Prime Number between 2 to 30.
+31).Swap 2 numbers without using 3rd variable.
+        int a=5;
+    	int b=8;
+    	
+    	a = a + b;  
+    	b = a - b;  
+    	a = a - b;
+        sop(a); sop(b);
+32).Design a program to display magic number, accept a number and check it is a magic number or not.
+33).Display a L shape * symbol.
+34).Accept a number , find the reverse of it.
+35).Write a program to display Pyramid symbol.
+36).Declare a TreeSet and store the 2 Employee Objects.
+37).Accept a string line and check how many vowels are there.
+38).How can you find first non-repeated character in a word.
+39).How can you check a string can only have alphabets and not digits.
+40).How to get matching characters in a string.
+41).How to get non-matching character in a string.
+42).How do you prove 2 strings are anagrams.44).Find out the count of  occurrence of particular character in a string.
+String str="santhiis";
+    	char ch='s';
+        System.out.println(str.chars().mapToObj(c->(char)c)
+        .filter(x->x==ch).count());
+43).How to verify if 2 strings are rotation mutually.
+44).How to find out first character of string , which is not repeated.
+45).How to search a missing numbers in an array, which contains integer from 1 to 100.
+46).Determine largest and smallest elements of an array , which is not sorted.
+47).Explain the Bubble Sort algorithm.
+48).Explain the Merge Sort algorithm.
+49).How to remove special character in a string that is lowercase.
+50).what is process of deleting matched element from a LinkedList which is not sorted.
+51).Find out the Fibonacci series between 1 to 30.
+52).Find out factors of given numbers. n=34
+53).Write a java program to count number of words in a string using HashMap.
+54) given a Char array is there {'a','b','a','c'} Find out not duplicate character i.e. 'a'
+55) Write a program to remove the duplicate elements from a list =[2,3,3,3,65,4,3,3,2]
+56)Write a Java program to illustrate multiple catch block 
+57)Write a Java program to get the character at the given index within the String
+58)Write a Java program to get the character (Unicode code point) at the given index within the String
+59) Write a Java program that checks the letters of the second string are present in the first string. Return true otherwise false.
+
+Input the first string: 
+ Java
+Input the second string: 
+ Ja
+Check first string contains letters from the second string:
+true
+
+60) Write a Java program that removes a specified word from a given text. Return the new string.
+
+("Exercises Practice Solution", " Solution") -> "Exercises Practice"
+("Red Green Blue", "Green") -> "Red Blue"
+("Java Number Exercises”, “Java”) -> "Number Exercises"
+
+61) Write a Java program to remove a specified character from a given string.
+
+
+Original string:
+abcdefabcdeabcdaaa
+
+remove char from given string :  "a"
+
+Second string:
+bcdefbcdebcd
+
+String str="abcdefabcdeabcdaaa";
+    	for(int i=0;i<str.length();i++) {
+    		if(str.charAt(i)!='a') {
+    			System.out.println(str.charAt(i));
+    		}
+    	}
+    	
+    	
+
+62) Write a Java program to sort in ascending and descending order by length of the given array of strings.
+
+Original unsorted colors: [Green, White, Black, Pink, Orange, Blue, Champagne, Indigo, Ivory]
+
+Sorted color (descending order): [Champagne, Orange, Indigo, Green, White, Black, Ivory, Pink, Blue]
+
+Sorted color (ascending order): [Pink, Blue, Green, White, Black, Ivory, Orange, Indigo, Champagne]
+
+63) Write a Java program to create a new string repeating every character twice of a given string.
+
+   Sample Output:
+
+   The given string is: welcome
+   The new string is: wweellccoommee
+64) Write a Java program to reverse words in a given string.
+
+Sample Input / Output:
+
+The given string is:= Reverse words in a given string
+
+The new string after reversed the words:= string given a in words Reverse
+
+65) Write a Java program to find the maximum occurring character in a string.
+
+
+Sample Output:
+
+The given string is: test string
+Max occurring character in the given string is: t
+
+
+66) Write a Java program to test if a given string contains the specified sequence of char values.
+
+Sample Output:
+
+Original String: PHP Exercises and Python Exercises                                                           
+Specified sequence of char values: "and"                                                                        
+output : true
+
+
+-------------------------------------------------------------------------------------
+Given an "out" string length 4, such as "<<>>", and a word, return a new string where the word is in the middle of the out string, e.g. "<<word>>". Note: use str.substring(i, j) to extract the String starting at index i and going up to but not including index j.
+
+
+makeOutWord("<<>>", "Yay") → "<<Yay>>"
+makeOutWord("<<>>", "WooHoo") → "<<WooHoo>>"
+makeOutWord("[[]]", "word") → "[[word]]"
+
+
+
+public String makeOutWord(String out, String word) {
+
+return out.substring(0,2)+word+out.substring(2,4);
+}
+
+--------------------------------------------------------------------------------
+Given a string of even length, return the first half. So the string "WooHoo" yields "Woo".
+
+
+firstHalf("WooHoo") → "Woo"
+firstHalf("HelloThere") → "Hello"
+firstHalf("abcdef") → "abc"
+
+
+
+
+
+
+
+
+
+
+---------------------------------------------------------JAVA 8 Coding on Stream and Lambda---------------------------------------------------------
+
+Q1) Given a list of integers, find out all the even numbers exist in the list using Stream functions? list=[2,34,678,3]s
+Q2) Given a list of integers, find out all the numbers starting with 1 using Stream functions?
+Q3) How to find duplicate elements in a given integers list in java using Stream functions?
+Q4) Given the list of integers, find the first element of the list using Stream functions?
+Q5) Given a list of integers, find the total number of elements present in the list using Stream functions?
+Q6) Given a list of integers, find the maximum value element present in it using Stream functions?
+Q7) Given a String, find the first non-repeated character in it using Stream functions?
+Q8) Given a String, find the first repeated character in it using Stream functions?
+Q9) Given a list of integers, sort all the values present in it using Stream functions?
+Q8) Given a String, find the first repeated character in it using Stream functions?
+Q9) Given a list of integers, sort all the values present in it using Stream functions?
+Q10) Given a list of integers, sort all the values present in it in descending order using Stream functions?
+Q11) Write a Java 8 program to concatenate two Streams?
+Q12 ) Write a Java 8 program to find the number of Strings in a list whose length is greater
+than 5?
+Q13) Explain StringJoiner Class in Java 8? How can we achieve joining multiple Strings
+using StringJoiner Class?
+Q14)Find the Word/number got repeated by using Stream api
+   input:2,3,34,,5,5,4,3,3,3 
+   output:2-1,3-4,34-1,5-2,4-1
+15) Write a Java Lambda Expression to Create Thread 
+16) How Lambda Expression and Functional Interfaces are Related?
+17)Given a list of Strings .sConvert String to uppercase and Join them with coma (,) using Stream api
+List=["USA", "Japan", "France", "Germany", "Italy", "U.K.","Canada"]
+18)Given a list of Integer find square of all distinct numbers By using stream api
+  list=[9, 10, 3, 4, 7, 3, 4]
+19)Given a List of Integers find total count, min, max, sum, and the average for numbers by using Stream api
+input  :list=[2, 3, 5, 7, 11, 13, 17, 19, 23, 29] 
+output: count=10, sum=129, min=2, average=12.900000, max=29
+
+20)list i/p= ["Himanshu", "Devraj12", "rajeesh", "sravs", "sachine"]
+Map output= {5=[sravs], 7=[rajeesh, sachine], 8=[Himanshu, Devraj12]}
+
+
+
+----------------------------------SQL-------------------------------------------------------------
+
+1) Write SQL query to join two tables and find the second-highest vote given to the candidate and also write using JPA

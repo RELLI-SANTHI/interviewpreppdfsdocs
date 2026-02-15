@@ -1,0 +1,109 @@
+create database santhi;
+create table if not exists users(
+id int primary key,uname varchar(50) unique,fname varchar(50),lname varchar(50)
+);
+select * from users;
+insert into users values(1,'user1','santhi','relli'),(2,'user2','san','dn'),(3,'user3','jaggu','relli');
+select * from users where id=2;
+alter table users add column salary float default 1000;
+alter table users drop column salary;
+update users set salary=2000 where id=2;
+update users set salary=3000 where id=3;
+select salary from users order by salary desc limit 1 offset 1;
+select salary from users order by salary desc limit 1;
+select salary from users order by salary asc limit 1 offset 1;
+alter table users add column gender varchar(50);
+update users set gender='female';
+update users set gender='male' where id in (2,3) ;
+select salary from users where gender='male' order by salary desc limit 1 offset 1 ;
+create table if not exists genders(
+id int primary key, name varchar(50) unique
+);
+insert into genders values(1,'female'),(2,'male');
+select * from genders;
+alter table users add column genderid int;
+update users set genderid=1 where gender='female';
+update users set genderid=2 where gender='male';
+alter table users drop column gender;
+select * from users;
+select * from users
+join genders on genders.id=users.genderid;
+create table if not exists branches(
+id int primary key,name varchar(50) unique
+);
+insert into branches values(1,'ECE'),(2,'CSE'),(3,'CIVIL');
+select * from branches;
+alter table users add column branchid int;
+update users set branchid=1 where id in (1,2);
+update users set branchid=3 where id=3;
+select * from users 
+join branches on users.branchid=branches.id;
+select fname,branches.name as branch,genders.name as gender from users 
+join branches on users.branchid=branches.id
+join genders on users.genderid=genders.id; 
+insert into users values(4,'user4','monika','dn',4000,1,null);
+select uname,genders.name as gender,branches.name as branch from users 
+join genders on users.genderid=genders.id
+join branches on users.branchid=branches.id;
+
+select uname,genders.name as gender,branches.name as branch from users 
+join genders on users.genderid=genders.id
+left join branches on users.branchid=branches.id;
+
+select uname,genders.name as gender,branches.name as branch from users 
+join genders on users.genderid=genders.id
+right join branches on users.branchid=branches.id;
+
+select uname,genders.name as gender,branches.name as branch from users 
+join genders on users.genderid=genders.id
+full join branches on users.branchid=branches.id;
+
+select users.salary,branches.name as branch from users 
+join branches on users.branchid=branches.id  where branches.name='ECE' order by salary desc limit 1 offset 1 ;
+
+select users.salary,genders.name as gender from users 
+join genders on users.genderid=genders.id where genders.name='male' order by salary desc limit 1 offset 1;
+
+select * from users;
+insert into users values(5,'user5','neha','honi',5000,3,1);
+alter table users 
+add constraint users_genderid_fkey foreign key(genderid)
+references genders(id);
+insert into users values(6,'user6','kushi','rahi',6000,3,1);  it fails because of foreign key constraint
+
+select * from users;
+select * from branches;
+alter table users
+add constraint users_branchid_fkey foreign key(branchid)
+references branches(id);
+insert into users values(6,'user6','kushi','rahi',6000,3,5);
+
+select * from users;
+select * from users where salary between 1500 and 4500;
+select fname from users where fname like 'p%'; 
+select fname from users where fname like '%p';
+select fname from users where fname like '%p%';
+select fname from users where fname like 'p%' or fname like '%p';
+select avg(salary) from users;
+select * from users where salary>(select avg(salary) from users);
+-- creating view
+create or replace view users_details_view as 
+select uname,genders.name as gender, branches.name as branch from users
+left join genders on users.genderid=genders.id
+left join branches on users.branchid=branches.id;
+
+select * from users_details_view;
+-- views are virtual tables where we store frequently used queries
+-- as it is a virtual table it will not consume any storage.
+
+
+
+
+
+
+
+
+
+
+
+

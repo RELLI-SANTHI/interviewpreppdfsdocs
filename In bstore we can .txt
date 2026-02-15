@@ -1,0 +1,25 @@
+In bstore we can 
+new client 
+bper is trying to sell 20 products by using bstore.  bank employee can use these products.
+java 8,angular 8  (it is old product).
+mutui ipotecari kasa
+3 conditions:
+   sell alone,minor,bank employee should be eligible(logged in ).
+single/joint --->product selling
+
+pl,fe,be
+---------------------
+java 17, angular 17
+my product is out of bstore app. but it will be added in bstore app.
+the product will be loaded -->request will go to ms-intervista-fe.
+our bstore is linked with ms intervista. 
+there are 4 steps:
+1.intervista  --->contains some questions 
+      1.how you know about this loan?
+      2.purpose of loan?
+      3.secondary need  yes/no
+      4.mortgage amount client giving (as haami tanakha)
+      5.family members
+      duration like EMI
+earth hotels.
+2.entha loan duration, monthly weekly payments, interest rate.  based on the requirement there are so many loans.
